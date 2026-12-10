@@ -5,10 +5,10 @@
     "title": "🚀 ARDiscordBypass v3.5.0",
     "division": "ALRI Development",
     "team": "Core Infrastructure",
-    "version": "0.0.0",
+    "version": "3.5.0",
     "license": "ARGLFU",
     "status": "stable",
-    "updated_at": "2026-10-21T23:41:33.000Z",
+    "updated_at": "2026-12-10T22:44:58.000Z",
     "tags": [],
     "description": "A versão 3.5.0 foi completamente reescrita em C++20 nativo e Kotlin, substituindo o antigo sistema SOCKS5 por um túnel WireGuard de alta performance isolado por processo (Per-App / Per-Process Split-Tunneling):",
     "lead": "alexsanderalri"
@@ -710,8 +710,8 @@
     }
   ],
   "source": {
-    "docs_ref": "bf44059780332feda57c2b16729ff9eccbc0add4",
-    "docs_updated_at": "2026-10-21T23:41:33.000Z",
+    "docs_ref": "0f0be7ac90223709759e00c499958d4e414d52d0",
+    "docs_updated_at": "2026-12-10T22:44:58.000Z",
     "ownership": {
       "path": "alri-responsibility.arord",
       "sha256": "32d95f4a454c3847bf64c63be4ab70c6a05f8952f4cac8431e26243f7f5f6c1b"
