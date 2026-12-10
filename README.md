@@ -19,6 +19,8 @@
 
 ---
 
+> **Company:** ALRI Group | **Division:** ALRI Development | **Team:** Core Infrastructure | **Lead:** @alexsanderalri | **License:** ARGLFU
+
 ## ⚡ Novidades da Versão 3.5.0
 
 A **versão 3.5.0** foi completamente reescrita em **C++20 nativo** e **Kotlin**, substituindo o antigo sistema SOCKS5 por um túnel **WireGuard de alta performance isolado por processo (Per-App / Per-Process Split-Tunneling)**:

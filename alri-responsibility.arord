@@ -1,0 +1,14 @@
+ALRI-OPEN-RESPONSIBILITY 1
+
+# Canonical ownership record for this repository.
+# The README.md header and CODEOWNERS are generated from this file.
+
+repository: ARDiscordBypass
+company: ALRI Group
+division: ALRI Development
+license: ARGLFU
+
+team: core-infrastructure
+team-name: Core Infrastructure
+lead: @alexsanderalri
+maintainers: @alexsanderalri
