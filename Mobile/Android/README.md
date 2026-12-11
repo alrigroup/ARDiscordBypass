@@ -1,73 +1,73 @@
 # 📱 ARDiscordBypass — Android Mobile Engine
 
-Documentação de arquitetura, compilação e diretrizes de transparência de código aberto do cliente Android do **ARDiscordBypass v3.5.0**.
+Architecture, compilation and open-source transparency guidelines documentation for the Android client of **ARDiscordBypass v3.5.0**.
 
 ---
 
-## 📑 Sumário
+## 📑 Table of Contents
 
-1. [Visão Geral & Arquitetura](#1-visão-geral--arquitetura)
-2. [Transparência Open-Source & Biblioteca Nativa (`libprotonconfgen.so`)](#2-transparência-open-source--biblioteca-nativa-libprotonconfgenso)
-   - [Por que o arquivo é `.so` e fica em `jniLibs`?](#por-que-o-arquivo-é-so-e-fica-em-jnilibs)
-   - [Onde está o código-fonte?](#onde-está-o-código-fonte)
-   - [Fallback de DNS para Android em Go Puro](#fallback-de-dns-para-android-em-go-puro)
-3. [Split-Tunneling Estrito por UID de Aplicativo](#3-split-tunneling-estrito-por-uid-de-aplicativo)
-4. [Instruções de Compilação & Build](#4-instruções-de-compilação--build)
-   - [Passo 1: Recompilar o motor Go (Opcional)](#passo-1-recompilar-o-motor-go-opcional)
-   - [Passo 2: Compilar o APK com Gradle](#passo-2-compilar-o-apk-com-gradle)
-   - [Passo 3: Instalação via ADB](#passo-3-instalação-via-adb)
-5. [Segurança e Diretrizes Antiban](#5-segurança-e-diretrizes-antiban)
-
----
-
-## 1. Visão Geral & Arquitetura
-
-O aplicativo Android do **ARDiscordBypass** foi desenvolvido em **Kotlin nativo** utilizando o componente `android.net.VpnService` em conjunto com a biblioteca oficial `com.wireguard.android:tunnel`.
-
-O aplicativo é estruturado em:
-* **Interface Monospace Cyberpunk / OLED Black**: 4 abas organizadas em categorias (Dashboard, Configurações, Logs, Sobre) com transição de opacidade desacelerada e animações de status em tempo real.
-* **Console de Logs Retro-Moderno**: Renderiza a saída padrão do túnel WireGuard e do motor de autenticação com timestamps `[HH:mm:ss]`, coloração sintática e prompt animado piscante (`alri@ardcb:~$ █`).
-* **Autenticação In-App Proton**: Geração de chaves e handshake SRP diretamente no dispositivo móvel, sem necessidade de computador ou ferramentas externas.
-* **Modal de Limpeza Total**: Permite revogar túneis, apagar sessões salvas e restaurar o estado de fábrica com 1 toque.
+1. [Overview & Architecture](#1-overview--architecture)
+2. [Open-Source Transparency & Native Library (`libprotonconfgen.so`)](#2-open-source-transparency--native-library-libprotonconfgenso)
+   - [Why is the file `.so` and stored in `jniLibs`?](#why-is-the-file-so-and-stored-in-jnilibs)
+   - [Where is the source code?](#where-is-the-source-code)
+   - [DNS Fallback for Android in Pure Go](#dns-fallback-for-android-in-pure-go)
+3. [Strict Split-Tunneling by Application UID](#3-strict-split-tunneling-by-application-uid)
+4. [Compilation & Build Instructions](#4-compilation--build-instructions)
+   - [Step 1: Recompile the Go engine (Optional)](#step-1-recompile-the-go-engine-optional)
+   - [Step 2: Build the APK with Gradle](#step-2-build-the-apk-with-gradle)
+   - [Step 3: Installation via ADB](#step-3-installation-via-adb)
+5. [Security and Antiban Guidelines](#5-security-and-antiban-guidelines)
 
 ---
 
-## 2. Transparência Open-Source & Biblioteca Nativa (`libprotonconfgen.so`)
+## 1. Overview & Architecture
 
-> ⚠️ **DECLARAÇÃO DE TRANSPARÊNCIA: 100% Código Aberto, Zero Blobs Binários Proprietários.**
+The **ARDiscordBypass** Android application was developed in **native Kotlin** using the `android.net.VpnService` component together with the official `com.wireguard.android:tunnel` library.
 
-### Onde está o código-fonte?
-O arquivo localizado em:
+The application is structured into:
+* **Cyberpunk / OLED Black Monospace Interface**: 4 tabs organized by category (Dashboard, Settings, Logs, About) with a slowed-down opacity transition and real-time status animations.
+* **Retro-Modern Log Console**: Renders the standard output of the WireGuard tunnel and of the authentication engine with `[HH:mm:ss]` timestamps, syntax coloring and an animated blinking prompt (`alri@ardcb:~$ █`).
+* **In-App Proton Authentication**: Key generation and SRP handshake directly on the mobile device, with no need for a computer or external tools.
+* **Total Cleanup Modal**: Allows revoking tunnels, deleting saved sessions and restoring the factory state with a single tap.
+
+---
+
+## 2. Open-Source Transparency & Native Library (`libprotonconfgen.so`)
+
+> ⚠️ **TRANSPARENCY STATEMENT: 100% Open Source, Zero Proprietary Binary Blobs.**
+
+### Where is the source code?
+The file located at:
 ```
 Mobile/Android/app/src/main/jniLibs/arm64-v8a/libprotonconfgen.so
 ```
-**NÃO É** uma biblioteca de código fechado. Seu código-fonte reside integralmente neste mesmo repositório na pasta:
+**IS NOT** a closed-source library. Its source code resides entirely in this same repository in the folder:
 ```
 tools/proton-confgen/
 ```
-Ele é escrito em **Go 1.22+** e implementa o protocolo criptográfico oficial SRP (*Secure Remote Password* - RFC 5054) da ProtonVPN, uTLS client fingerprinting e geração de chaves Curve25519 para o WireGuard.
+It is written in **Go 1.22+** and implements ProtonVPN's official SRP cryptographic protocol (*Secure Remote Password* - RFC 5054), uTLS client fingerprinting and Curve25519 key generation for WireGuard.
 
-### Por que o arquivo é `.so` e fica em `jniLibs`?
-No Android moderno (Android 10 / API 29 até o Android 15), o kernel do sistema operacional aplica restrições estritas de segurança:
-1. **Políticas de W^X (*Write XOR Execute*) e SELinux**:
-   Qualquer aplicativo que tente extrair um binário executável em seus diretórios de dados internos (`/data/data/com.alrigroup.ardcb/` ou `/data/user/0/...`) e executá-lo via `ProcessBuilder` ou `Runtime.getRuntime().exec()` é **terminado pelo kernel com erro de permissão**:
+### Why is the file `.so` and stored in `jniLibs`?
+On modern Android (Android 10 / API 29 through Android 15), the operating system kernel applies strict security restrictions:
+1. **W^X (*Write XOR Execute*) and SELinux Policies**:
+   Any application that tries to extract an executable binary into its internal data directories (`/data/data/com.alrigroup.ardcb/` or `/data/user/0/...`) and run it via `ProcessBuilder` or `Runtime.getRuntime().exec()` is **terminated by the kernel with a permission error**:
    ```
    java.io.IOException: Cannot run program: error=13, Permission denied (EACCES)
    ```
-   Mesmo com chamadas `chmod +x`, a partição interna do app é montada com a flag `noexec`.
-2. **Padrão Oficial do Android**:
-   Para empacotar código executável de apoio sem exigir privilégios de Root do usuário, o sistema operacional Android exige que o arquivo seja nomeado com a convenção de biblioteca compartilhada (`lib<nome>.so`) e alocado no diretório de arquitetura correspondente (`jniLibs/arm64-v8a/`).
-3. **Instalação pelo Package Manager**:
-   Com a flag `useLegacyPackaging = true` no `build.gradle.kts`, o instalador do Android extrai o arquivo para a partição protegida de bibliotecas do sistema:
+   Even with `chmod +x` calls, the app's internal partition is mounted with the `noexec` flag.
+2. **Official Android Standard**:
+   To package executable support code without requiring Root privileges from the user, the Android operating system requires the file to be named with the shared library convention (`lib<name>.so`) and placed in the corresponding architecture directory (`jniLibs/arm64-v8a/`).
+3. **Installation by the Package Manager**:
+   With the `useLegacyPackaging = true` flag in `build.gradle.kts`, the Android installer extracts the file into the protected system library partition:
    ```
    /data/app/.../lib/arm64/libprotonconfgen.so
    ```
-   Essa pasta é montada com permissões de execução legítimas (`PROT_EXEC` / `+x`), permitindo que a classe `ProtonAuthManager.kt` execute o processo com segurança e capture a saída stdout linha por linha para animar o console.
+   This folder is mounted with legitimate execution permissions (`PROT_EXEC` / `+x`), allowing the `ProtonAuthManager.kt` class to run the process safely and capture the stdout output line by line to animate the console.
 
-### Fallback de DNS para Android em Go Puro
-Ao compilar programas Go puro sem CGO para Android (`CGO_ENABLED=0`), o runtime do Go tenta consultar servidores DNS lendo `/etc/resolv.conf`, arquivo que não existe no Android (que gerencia DNS via daemon IPC `netd`). Isso causava falhas do tipo `lookup api.protonvpn.ch: no such host`.
+### DNS Fallback for Android in Pure Go
+When compiling pure Go programs without CGO for Android (`CGO_ENABLED=0`), the Go runtime tries to query DNS servers by reading `/etc/resolv.conf`, a file that does not exist on Android (which manages DNS via the `netd` IPC daemon). This caused failures such as `lookup api.protonvpn.ch: no such host`.
 
-Para sanar isso de forma 100% nativa e portável, o arquivo `tools/proton-confgen/cmd/protonvpn-wg/main.go` possui um resolver padrão explicitamente injetado:
+To fix this in a 100% native and portable way, the file `tools/proton-confgen/cmd/protonvpn-wg/main.go` has an explicitly injected default resolver:
 ```go
 func init() {
     net.DefaultResolver = &net.Resolver{
@@ -86,9 +86,9 @@ func init() {
 
 ---
 
-## 3. Split-Tunneling Estrito por UID de Aplicativo
+## 3. Strict Split-Tunneling by Application UID
 
-O ARDiscordBypass Mobile utiliza `addAllowedApplication` da API `VpnService.Builder`. Apenas os pacotes correspondentes aos aplicativos do Discord têm seu tráfego roteado para a interface virtual `tun0`:
+ARDiscordBypass Mobile uses `addAllowedApplication` from the `VpnService.Builder` API. Only the packages corresponding to the Discord applications have their traffic routed to the `tun0` virtual interface:
 
 ```kotlin
 val builder = VpnService.Builder()
@@ -106,16 +106,16 @@ for (pkg in targetPackages) {
 }
 ```
 
-**Garantia para o Usuário:**
-* Jogos mobile (Free Fire, COD, Genshin Impact, etc.) continuam 100% na conexão normal com ping inalterado.
-* Aplicativos bancários e mensageiros (WhatsApp, Telegram) não passam pelo túnel e não sofrem alertas de segurança por mudança de IP.
+**Guarantee for the User:**
+* Mobile games (Free Fire, COD, Genshin Impact, etc.) remain 100% on the normal connection with unchanged ping.
+* Banking and messaging applications (WhatsApp, Telegram) do not go through the tunnel and do not trigger security alerts for IP changes.
 
 ---
 
-## 4. Instruções de Compilação & Build
+## 4. Compilation & Build Instructions
 
-### Passo 1: Recompilar o motor Go (Opcional)
-Se você realizou alterações em `tools/proton-confgen/`, recompile o binário arm64:
+### Step 1: Recompile the Go engine (Optional)
+If you made changes in `tools/proton-confgen/`, recompile the arm64 binary:
 ```bash
 cd tools/proton-confgen
 CGO_ENABLED=0 GOOS=android GOARCH=arm64 go build -ldflags "-s -w" -o libprotonconfgen.so cmd/protonvpn-wg/main.go
@@ -123,28 +123,28 @@ cp libprotonconfgen.so ../../Mobile/Android/app/src/main/jniLibs/arm64-v8a/libpr
 cd ../../Mobile/Android
 ```
 
-### Passo 2: Compilar o APK com Gradle
-Requisitos: JDK 17 e Android SDK instalado.
+### Step 2: Build the APK with Gradle
+Requirements: JDK 17 and Android SDK installed.
 ```bash
 cd Mobile/Android
 ./gradlew assembleDebug
 ```
-O arquivo `.apk` final será gerado em:
+The final `.apk` file will be generated at:
 ```
 Mobile/Android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-### Passo 3: Instalação via ADB
-Com o smartphone conectado via cabo USB e depuração USB ativada:
+### Step 3: Installation via ADB
+With the smartphone connected via USB cable and USB debugging enabled:
 ```bash
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
 ---
 
-## 5. Segurança e Diretrizes Antiban
+## 5. Security and Antiban Guidelines
 
-1. **Zero Modificação**: O APK do Discord não é modificado nem recompilado.
-2. **Zero Injeção**: O aplicativo utiliza apenas as APIs padrão de VPN do sistema operacional Android.
-3. **Chaves Privadas Seguras**: O par de chaves WireGuard é gerado localmente na memória RAM do aparelho e gravado exclusivamente no armazenamento interno privado do app (`ardc_vpn.conf`).
-4. **Sem Telemetria**: O ARDiscordBypass não envia relatórios, dados de uso ou senhas para nenhum servidor terceiro ou próprio da ALRI GROUP. A comunicação ocorre exclusivamente entre o aparelho do usuário e os endpoints da ProtonVPN / Discord.
+1. **Zero Modification**: The Discord APK is not modified or recompiled.
+2. **Zero Injection**: The application uses only the standard VPN APIs of the Android operating system.
+3. **Secure Private Keys**: The WireGuard key pair is generated locally in the device's RAM and written exclusively to the app's private internal storage (`ardc_vpn.conf`).
+4. **No Telemetry**: ARDiscordBypass does not send reports, usage data or passwords to any third-party server or ALRI GROUP server. Communication occurs exclusively between the user's device and the ProtonVPN / Discord endpoints.

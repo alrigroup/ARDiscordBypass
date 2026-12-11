@@ -1,12 +1,12 @@
 # protonvpn-wg-confgen
 
-> 🛡️ **Integração no Ecossistema ARDiscordBypass v3.5.0**:  
-> Este código-fonte é o motor oficial open-source de autenticação e geração de perfis WireGuard utilizado em todas as plataformas:
-> 1. **Desktop (Linux e Windows)**: Compilado em binário estático e embutido diretamente como objeto PE/ELF (`proton_confgen_embed.o`) nos executáveis `ARDiscordBypass.exe`, `ARDiscordBypass_gui.exe`, `ARDiscordBypass_linux` e `ARDiscordBypass_gui_linux`. Na primeira execução, o binário auto-extrai o utilitário de forma transparente para `%LOCALAPPDATA%\ARDiscordBypass` ou `~/.local/share/ARDiscordBypass`.
-> 2. **Mobile (Android)**: Compilado como biblioteca de sistema (`libprotonconfgen.so`) em `Mobile/Android/app/src/main/jniLibs/arm64-v8a/` para contornar restrições de W^X e SELinux sem necessidade de root.
-> 3. **Melhorias Aplicadas**: Normalização case-insensitive de sufixos de domínio (`@proton.me`, `@pm.me`, etc.), fallback customizado de resolução DNS para Go puro no Android, e tratamento aprimorado de erros da API SRP.
+> 🛡️ **Integration into the ARDiscordBypass v3.5.0 Ecosystem**:  
+> This source code is the official open-source authentication and WireGuard profile generation engine used on every platform:
+> 1. **Desktop (Linux and Windows)**: Compiled into a static binary and embedded directly as a PE/ELF object (`proton_confgen_embed.o`) in the `ARDiscordBypass.exe`, `ARDiscordBypass_gui.exe`, `ARDiscordBypass_linux` and `ARDiscordBypass_gui_linux` executables. On first run, the binary transparently self-extracts the utility to `%LOCALAPPDATA%\ARDiscordBypass` or `~/.local/share/ARDiscordBypass`.
+> 2. **Mobile (Android)**: Compiled as a system library (`libprotonconfgen.so`) in `Mobile/Android/app/src/main/jniLibs/arm64-v8a/` to work around W^X and SELinux restrictions without requiring root.
+> 3. **Applied Improvements**: Case-insensitive normalization of domain suffixes (`@proton.me`, `@pm.me`, etc.), custom DNS resolution fallback for pure Go on Android, and improved SRP API error handling.
 >
-> Para compilar os binários nativos a partir deste diretório:
+> To compile the native binaries from this directory:
 > ```bash
 > # Linux x86_64:
 > CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" -o ../../PC/bin/proton-confgen cmd/protonvpn-wg/main.go

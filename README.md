@@ -5,7 +5,7 @@
 # 🚀 ARDiscordBypass v3.5.0
 
 <p align="center">
-  <b>Solução nativa, isolada por processo e segura para liberação de Transmissão de Tela (Live) e Câmera no Discord no Brasil.</b>
+  <b>Native, process-isolated and safe solution to enable Screen Share (Go Live) and Camera on Discord in Brazil.</b>
 </p>
 
 <p align="center">
@@ -21,204 +21,204 @@
 
 > **Company:** ALRI Group | **Division:** ALRI Development | **Team:** Core Infrastructure | **Lead:** @alexsanderalri | **License:** ARGLFU
 
-## ⚡ Novidades da Versão 3.5.0
+## ⚡ What's New in Version 3.5.0
 
-A **versão 3.5.0** foi completamente reescrita em **C++20 nativo** e **Kotlin**, substituindo o antigo sistema SOCKS5 por um túnel **WireGuard de alta performance isolado por processo (Per-App / Per-Process Split-Tunneling)**:
+**Version 3.5.0** was completely rewritten in **native C++20** and **Kotlin**, replacing the old SOCKS5 system with a high-performance **WireGuard tunnel isolated per process (Per-App / Per-Process Split-Tunneling)**:
 
-- 🔒 **Isolamento de Processo**: Apenas o Discord passa pelo túnel. Seus navegadores, jogos, downloads e o restante do sistema mantêm sua conexão de internet original com **0ms de impacto no ping**.
-- 🚀 **Executável Único e Autônomo (Single Standalone Executable)**: Tanto no Linux quanto no Windows, o motor gerador Proton vem **embutido como objeto binário no executável**. Zero dependência de pastas auxiliares (`bin/`) ou DLLs externas — basta baixar o `.exe` ou binário Linux e rodar! A extração ocorre de forma transparente e atômica para a pasta de dados locais do usuário (`%LOCALAPPDATA%\ARDiscordBypass` no Windows ou `~/.local/share/ARDiscordBypass` no Linux).
-- 🪟 **Execução Segura no Windows (`CreateProcessW` + WFP)**: Integração nativa de baixo nível via driver WFP e chamadas seguras da Win32 API (`CreateProcessW`) com pipes anônimos dedicados (substituindo chamadas frágeis de shell `cmd.exe`/`_popen`), garantindo suporte total a senhas com caracteres especiais (`&`, `%`, `^`), desanexação limpa de processos e streaming de progresso em tempo real sem janelas de console piscando.
-- 🐧 **Linux Network Namespaces (`netns`)**: Criação de namespace isolado (`ar-discord-vpn`) no kernel Linux, sem necessidade de alterar a rota padrão global da sua máquina.
-- 📱 **Aplicativo Android Nativo**: Split-tunneling por identificador de pacote (`com.discord`), interface inspirada em terminal retro-moderno com fundo 100% OLED Black, Quick Settings Tile nas notificações e Bottom Sheet de notas.
-- 🎨 **CLI Responsivo com Animações**: Detecção dinâmica do tamanho do console, construção progressiva da logo ALRI em ASCII e Braille spinners assíncronos.
-- 🖥️ **Edição GUI Opcional (Dear ImGui + OpenGL)**: Nova interface gráfica completa com o mesmo design system do app Android: suporte nativo a temas **Dark Mode (100% OLED Pure Black)** e **Light Mode**, renderização da logo oficial da ALRI incorporada na compilação, ícones vetoriais procedurais (zero caracteres corrompidos), animações fluidas de loading (spinner rotativo, reticências dinâmicas, barra de progresso com shimmer e ponto pulsante de status), seletor visual de `.conf`, gerenciador de credenciais Proton e 0% de CPU/GPU em repouso.
-- 🔑 **Persistência de Sessão (Até 1 Ano)**: Uma vez autenticado, o certificado criptográfico Curve25519 e a sessão ficam salvos com segurança em `~/.protonvpn-session.json` (`%USERPROFILE%\.protonvpn-session.json`), permitindo conexões em **1 clique instantâneo** nas próximas execuções.
+- 🔒 **Process Isolation**: Only Discord goes through the tunnel. Your browsers, games, downloads and the rest of the system keep their original internet connection with **0 ms of ping impact**.
+- 🚀 **Single Standalone Executable**: On both Linux and Windows, the Proton generator engine ships **embedded as a binary object inside the executable**. Zero dependency on helper folders (`bin/`) or external DLLs — just download the `.exe` or Linux binary and run it! Extraction happens transparently and atomically into the user's local data folder (`%LOCALAPPDATA%\ARDiscordBypass` on Windows or `~/.local/share/ARDiscordBypass` on Linux).
+- 🪟 **Safe Execution on Windows (`CreateProcessW` + WFP)**: Low-level native integration through the WFP driver and safe Win32 API calls (`CreateProcessW`) with dedicated anonymous pipes (replacing fragile `cmd.exe`/`_popen` shell calls), guaranteeing full support for passwords with special characters (`&`, `%`, `^`), clean process detachment and real-time progress streaming with no console windows flashing.
+- 🐧 **Linux Network Namespaces (`netns`)**: Creation of an isolated namespace (`ar-discord-vpn`) in the Linux kernel, with no need to change your machine's global default route.
+- 📱 **Native Android App**: Split-tunneling by package identifier (`com.discord`), an interface inspired by a retro-modern terminal with a 100% OLED Black background, a Quick Settings Tile in notifications and a notes Bottom Sheet.
+- 🎨 **Responsive CLI with Animations**: Dynamic console-size detection, progressive construction of the ALRI logo in ASCII and asynchronous Braille spinners.
+- 🖥️ **Optional GUI Edition (Dear ImGui + OpenGL)**: A new full graphical interface with the same design system as the Android app: native support for **Dark Mode (100% OLED Pure Black)** and **Light Mode** themes, the official ALRI logo rendered from the build, procedural vector icons (zero corrupted characters), fluid loading animations (spinning spinner, dynamic ellipsis, shimmer progress bar and pulsing status dot), a visual `.conf` selector, a Proton credentials manager and 0% CPU/GPU at rest.
+- 🔑 **Session Persistence (Up to 1 Year)**: Once authenticated, the Curve25519 cryptographic certificate and the session are stored securely in `~/.protonvpn-session.json` (`%USERPROFILE%\.protonvpn-session.json`), allowing **instant 1-click** connections on subsequent runs.
 
 ---
 
-## 🖥️ Duas Edições Disponíveis: CLI vs GUI
+## 🖥️ Two Editions Available: CLI vs GUI
 
-O **ARDiscordBypass** é construído sobre um núcleo C++ unificado e distribuído em duas edições sob medida:
+**ARDiscordBypass** is built on a unified C++ core and distributed in two purpose-built editions:
 
-| Característica | ⚡ Edição CLI (Ultra-leve) | 🖥️ Edição GUI (Interface Gráfica) |
+| Feature | ⚡ CLI Edition (Ultra-light) | 🖥️ GUI Edition (Graphical Interface) |
 | :--- | :---: | :---: |
-| **Arquivos Compilados** | `ARDiscordBypass_linux`<br>`ARDiscordBypass.exe` | `ARDiscordBypass_gui_linux`<br>`ARDiscordBypass_gui.exe` |
-| **Tamanho do Binário** | ~13 MB (Tudo-em-um) | ~14 MB (Tudo-em-um com Dear ImGui) |
-| **Arquitetura Portátil** | **100% Arquivo Único (Standalone)**<br>*Gerador Proton embutido e auto-extraível* | **100% Arquivo Único (Standalone)**<br>*Gerador Proton e Logo OpenGL embutidos* |
-| **Experiência Visual** | Terminal animado TrueColor (Braille dots) | Janela moderna OLED Dark (Dear ImGui) |
-| **Ideal para** | Inicialização silenciosa no boot, atalhos, scripts | Uso diário, monitoramento de ping/IP e alternância de perfis |
-| **Controles** | Flags (`-stop`, `-cfg`, `-l`, `-h`) | Botão de alternância, seletor de arquivo nativo e tabs |
-| **Consumo em Repouso** | 0% CPU / 0% GPU | 0% CPU / 0% GPU (suspensão de renderização ociosa) |
+| **Compiled Files** | `ARDiscordBypass_linux`<br>`ARDiscordBypass.exe` | `ARDiscordBypass_gui_linux`<br>`ARDiscordBypass_gui.exe` |
+| **Binary Size** | ~13 MB (All-in-one) | ~14 MB (All-in-one with Dear ImGui) |
+| **Portable Architecture** | **100% Single File (Standalone)**<br>*Embedded and self-extracting Proton generator* | **100% Single File (Standalone)**<br>*Embedded Proton generator and OpenGL logo* |
+| **Visual Experience** | Animated TrueColor terminal (Braille dots) | Modern OLED Dark window (Dear ImGui) |
+| **Ideal for** | Silent boot startup, shortcuts, scripts | Daily use, ping/IP monitoring and profile switching |
+| **Controls** | Flags (`-stop`, `-cfg`, `-l`, `-h`) | Toggle button, native file picker and tabs |
+| **Idle Consumption** | 0% CPU / 0% GPU | 0% CPU / 0% GPU (idle rendering suspension) |
 
 ---
 
-## 📦 Downloads & Verificação de Integridade (Hashes & VirusTotal)
+## 📦 Downloads & Integrity Verification (Hashes & VirusTotal)
 
-Para total transparência e segurança de todos os usuários, disponibilizamos os relatórios públicos do **VirusTotal** e as hashes **SHA-256** oficiais de cada binário compilado. Você pode conferir a integridade do seu arquivo executando `sha256sum <arquivo>` no Linux ou `CertUtil -hashfile <arquivo> SHA256` no Windows:
+For full transparency and the safety of every user, we publish the public **VirusTotal** reports and the official **SHA-256** hashes of each compiled binary. You can verify the integrity of your file by running `sha256sum <file>` on Linux or `CertUtil -hashfile <file> SHA256` on Windows:
 
-| Plataforma | Edição | Arquivo | Status VirusTotal | Hash SHA-256 Oficial |
+| Platform | Edition | File | VirusTotal Status | Official SHA-256 Hash |
 | :--- | :---: | :--- | :---: | :--- |
-| **Android** | Mobile | `ARDiscordBypass.apk` | [**0/75 Detections (100% Limpo)**](https://www.virustotal.com/gui/file/3b4891d8e91de6689b1523c59e2aa8f291e8b40363c69efdb89a70668682db2c?nocache=1) | `3b4891d8e91de6689b1523c59e2aa8f291e8b40363c69efdb89a70668682db2c` |
-| **Linux (x86_64)** | CLI | `ARDiscordBypass_linux` | [**0/75 Detections (100% Limpo)**](https://www.virustotal.com/gui/file/c1675e9cbadda07ba2e7535981bd80e942bfd0c46796fcd35d980dd2860761f1?nocache=1) | `c1675e9cbadda07ba2e7535981bd80e942bfd0c46796fcd35d980dd2860761f1` |
-| **Linux (x86_64)** | GUI | `ARDiscordBypass_gui_linux` | [**0/75 Detections (100% Limpo)**](https://www.virustotal.com/gui/file/6e6cb8b1e5815ef4faefd02a5b75502fa85ca81e0b81d3c480e2949bf3bfea8e?nocache=1) | `6e6cb8b1e5815ef4faefd02a5b75502fa85ca81e0b81d3c480e2949bf3bfea8e` |
-| **Windows (x64)** | CLI | `ARDiscordBypass.exe` | [**4/75 Detections (Falso Positivo)**](https://www.virustotal.com/gui/file/df9983198147fb850b473ecd58f84fac72059eb9e75c54e31801c25ed1c7cecd?nocache=1) | `df9983198147fb850b473ecd58f84fac72059eb9e75c54e31801c25ed1c7cecd` |
-| **Windows (x64)** | GUI | `ARDiscordBypass_gui.exe` | [**3/75 Detections (Falso Positivo)**](https://www.virustotal.com/gui/file/0907e8d7e9ea1927fc6e5cfd35b59169d2cafe23f3a60832430031690e4468fa?nocache=1) | `0907e8d7e9ea1927fc6e5cfd35b59169d2cafe23f3a60832430031690e4468fa` |
+| **Android** | Mobile | `ARDiscordBypass.apk` | [**0/75 Detections (100% Clean)**](https://www.virustotal.com/gui/file/3b4891d8e91de6689b1523c59e2aa8f291e8b40363c69efdb89a70668682db2c?nocache=1) | `3b4891d8e91de6689b1523c59e2aa8f291e8b40363c69efdb89a70668682db2c` |
+| **Linux (x86_64)** | CLI | `ARDiscordBypass_linux` | [**0/75 Detections (100% Clean)**](https://www.virustotal.com/gui/file/c1675e9cbadda07ba2e7535981bd80e942bfd0c46796fcd35d980dd2860761f1?nocache=1) | `c1675e9cbadda07ba2e7535981bd80e942bfd0c46796fcd35d980dd2860761f1` |
+| **Linux (x86_64)** | GUI | `ARDiscordBypass_gui_linux` | [**0/75 Detections (100% Clean)**](https://www.virustotal.com/gui/file/6e6cb8b1e5815ef4faefd02a5b75502fa85ca81e0b81d3c480e2949bf3bfea8e?nocache=1) | `6e6cb8b1e5815ef4faefd02a5b75502fa85ca81e0b81d3c480e2949bf3bfea8e` |
+| **Windows (x64)** | CLI | `ARDiscordBypass.exe` | [**4/75 Detections (False Positive)**](https://www.virustotal.com/gui/file/df9983198147fb850b473ecd58f84fac72059eb9e75c54e31801c25ed1c7cecd?nocache=1) | `df9983198147fb850b473ecd58f84fac72059eb9e75c54e31801c25ed1c7cecd` |
+| **Windows (x64)** | GUI | `ARDiscordBypass_gui.exe` | [**3/75 Detections (False Positive)**](https://www.virustotal.com/gui/file/0907e8d7e9ea1927fc6e5cfd35b59169d2cafe23f3a60832430031690e4468fa?nocache=1) | `0907e8d7e9ea1927fc6e5cfd35b59169d2cafe23f3a60832430031690e4468fa` |
 
-> ℹ️ **Por que os binários do Windows apontam algumas detecções heurísticas (Falso Positivo)?**
+> ℹ️ **Why do the Windows binaries show a few heuristic detections (False Positive)?**
 > 
-> O código do **ARDiscordBypass é 100% aberto e auditável**. Esse comportamento no Windows é um **falso positivo clássico de antivírus de segunda linha** pelos seguintes motivos técnicos:
-> 1. **Linkagem Estática do MinGW (`-static`)**: Para que você não precise instalar DLLs ou o Microsoft Visual C++ Redistributable, o binário embute as bibliotecas C++ padrão diretamente dentro do `.exe`, o que alguns motores heurísticos marcam preventivamente.
-> 2. **Manipulação de Processos e Rede (Win32 API)**: O executável utiliza APIs do sistema operacional (`CreateProcessW` com `DETACHED_PROCESS` e manipulação de handles de rede) para gerenciar o túnel de split-tunneling e lançar o Discord em background sem vazar logs no console. Antivírus genéricos costumam alertar sobre programas novos/sem assinatura digital que iniciam outros softwares.
-> 3. **Ausência de Certificado Comercial Pago**: O executável é de código aberto e não possui um certificado Code Signing comercial (que custa centenas de dólares anuais). Os principais antivírus do mercado (Microsoft Defender, Kaspersky, Bitdefender, ESET, Sophos, Avast) reconhecem o binário como **100% seguro e não malicioso**.
-> 4. **Compilação Independente**: Se desejar, você mesmo pode inspecionar o código em `PC/main.cpp` e compilá-lo com seu próprio compilador executando `build.bat`!
+> The **ARDiscordBypass source code is 100% open and auditable**. This behavior on Windows is a **classic false positive from second-tier antivirus engines** for the following technical reasons:
+> 1. **MinGW Static Linking (`-static`)**: So that you do not need to install DLLs or the Microsoft Visual C++ Redistributable, the binary embeds the standard C++ libraries directly inside the `.exe`, which some heuristic engines flag preemptively.
+> 2. **Process and Network Manipulation (Win32 API)**: The executable uses operating-system APIs (`CreateProcessW` with `DETACHED_PROCESS` and network handle manipulation) to manage the split-tunneling tunnel and launch Discord in the background without leaking logs to the console. Generic antivirus tools often warn about new/unsigned programs that start other software.
+> 3. **No Paid Commercial Certificate**: The executable is open source and has no commercial Code Signing certificate (which costs hundreds of dollars a year). The leading antivirus products on the market (Microsoft Defender, Kaspersky, Bitdefender, ESET, Sophos, Avast) recognize the binary as **100% safe and not malicious**.
+> 4. **Independent Compilation**: If you wish, you can inspect the code in `PC/main.cpp` yourself and compile it with your own compiler by running `build.bat`!
 
 ---
 
-## 🔑 Como Obter Sua Conexão WireGuard Gratuita (ProtonVPN)
+## 🔑 How to Get Your Free WireGuard Connection (ProtonVPN)
 
-Para garantir **estabilidade máxima**, **zero quedas de conexão** e **privacidade total**, o **ARDiscordBypass v3.5.0** não utiliza chaves públicas compartilhadas (que causam colisões e bloqueios de pacotes quando múltiplos usuários tentam transmitir ao mesmo tempo). Em vez disso, o aplicativo gera ou utiliza um túnel WireGuard exclusivo para cada usuário.
+To guarantee **maximum stability**, **zero connection drops** and **total privacy**, **ARDiscordBypass v3.5.0** does not use shared public keys (which cause collisions and packet blocks when multiple users try to stream at the same time). Instead, the application generates or uses a WireGuard tunnel exclusive to each user.
 
-### 1. Crie uma Conta Gratuita no ProtonVPN
-> 💡 **AVISO IMPORTANTE: É 100% GRATUITO e você NÃO precisa pagar nada nem cadastrar cartão de crédito!**
+### 1. Create a Free ProtonVPN Account
+> 💡 **IMPORTANT NOTICE: It is 100% FREE and you do NOT need to pay anything or register a credit card!**
 > 
-> A ProtonVPN disponibiliza um plano gratuito ilimitado oficial. Para criar:
+> ProtonVPN offers an official unlimited free plan. To create one:
 
-1. Acesse o site oficial: [**https://account.protonvpn.com/pt-br/login**](https://account.protonvpn.com/pt-br/login)
-2. Selecione a opção **"Get Proton Free"** (ou "Continuar com o plano gratuito").
-3. Crie um nome de usuário, informe seu email e defina uma senha.
-4. Conclua a verificação gratuita por email/código e sua conta estará ativa.
+1. Go to the official website: [**https://account.protonvpn.com/pt-br/login**](https://account.protonvpn.com/pt-br/login)
+2. Select the **"Get Proton Free"** option (or "Continue with the free plan").
+3. Create a username, enter your email and set a password.
+4. Complete the free verification by email/code and your account will be active.
 
 ---
 
-### 2. Como Usar no ARDiscordBypass
+### 2. How to Use It in ARDiscordBypass
 
-#### 💻 No PC (Linux e Windows):
-- **100% Arquivo Único e Portátil (Single Standalone Executable)**: Você não precisa baixar nenhuma pasta `bin/`, arquivo auxiliar ou DLL. O motor do Proton e a logo gráfica são **embutidos diretamente dentro do executável compilado**. Basta dar dois cliques no arquivo `.exe` (ou executar no Linux) em qualquer pasta (ex: Downloads ou Área de Trabalho). Na primeira vez, o próprio programa auto-extrai o utilitário Proton para os dados locais protegidos do usuário (`%LOCALAPPDATA%\ARDiscordBypass` no Windows ou `~/.local/share/ARDiscordBypass` no Linux).
-- **Primeira Execução**: Ao abrir o `./ARDiscordBypass_linux` ou `ARDiscordBypass.exe` (ou pela interface gráfica), informe seu **Usuário** (ex: `usuario@proton.me` ou `seu_email@gmail.com`) e **Senha** apenas uma única vez.
-- **Automação Completa via Win32 API / Kernel Linux**: O aplicativo executa o handshake SRP com a API do Proton em segundo plano (usando `CreateProcessW` nativo com pipes no Windows e isolamento seguro no Linux, sem abrir janelas extras do CMD), seleciona o servidor internacional gratuito com menor carga e gera o perfil de chaves WireGuard exclusivo `ardc_vpn.conf`.
-- **Próximas Execuções**: A sessão e as chaves permanecem salvas em `~/.protonvpn-session.json` (`%USERPROFILE%\.protonvpn-session.json` no Windows), válidas por até 1 ano. Nas próximas vezes, o bypass conecta **em 1 clique instantâneo** sem pedir credenciais!
-- **Instalação Automática de Dependências (Linux)**: O aplicativo detecta sua distribuição (`Arch`, `Ubuntu`, `Debian`, `Fedora`, `openSUSE`) e instala silenciosamente utilitários essenciais ausentes (`wireguard-tools`, `iproute2`, `iptables`, `curl`) sem exigir comandos manuais.
+#### 💻 On the PC (Linux and Windows):
+- **100% Single File and Portable (Single Standalone Executable)**: You do not need to download any `bin/` folder, helper file or DLL. The Proton engine and the graphical logo are **embedded directly inside the compiled executable**. Just double-click the `.exe` file (or run it on Linux) from any folder (e.g. Downloads or Desktop). On first run, the program itself self-extracts the Proton utility into the user's protected local data (`%LOCALAPPDATA%\ARDiscordBypass` on Windows or `~/.local/share/ARDiscordBypass` on Linux).
+- **First Run**: When you open `./ARDiscordBypass_linux` or `ARDiscordBypass.exe` (or use the graphical interface), enter your **Username** (e.g. `user@proton.me` or `your_email@gmail.com`) and **Password** only once.
+- **Full Automation via Win32 API / Linux Kernel**: The application performs the SRP handshake with the Proton API in the background (using native `CreateProcessW` with pipes on Windows and secure isolation on Linux, without opening extra CMD windows), selects the free international server with the lowest load and generates the exclusive WireGuard key profile `ardc_vpn.conf`.
+- **Subsequent Runs**: The session and keys remain stored in `~/.protonvpn-session.json` (`%USERPROFILE%\.protonvpn-session.json` on Windows), valid for up to 1 year. Next time, the bypass connects **in a single instant click** without asking for credentials!
+- **Automatic Dependency Installation (Linux)**: The application detects your distribution (`Arch`, `Ubuntu`, `Debian`, `Fedora`, `openSUSE`) and silently installs any missing essential utilities (`wireguard-tools`, `iproute2`, `iptables`, `curl`) without requiring manual commands.
 
-#### 📱 No Android:
-- O aplicativo Android conta com um sistema moderno de **Abas por Categoria** idêntico à versão Desktop GUI:
-  - **DASHBOARD**: Monitoramento em tempo real com Badge de status ("PROTEGIDO" / "DESCONECTADO"), métricas da interface `tun0`, roteamento isolado por processo, latência (ping dinâmico), botão central de ativação 100% ALRI Red e atalho de inicialização direta do Discord.
-  - **CONFIGURAÇÕES**: Gerenciamento de perfil WireGuard com botão de importação (`.conf`) e seção exclusiva de **Limpeza Total de Configurações** para apagar perfis locais e resetar dados com 1 clique.
-  - **LOGS**: Console terminal retro-moderno com rolagem automática e botão de limpeza de logs.
-  - **SOBRE**: Informações da versão, licença ARGLFU v2, créditos e atalhos para documentação técnica e repositório.
+#### 📱 On Android:
+- The Android app has a modern **Category Tabs** system identical to the Desktop GUI version:
+  - **DASHBOARD**: Real-time monitoring with a status Badge ("PROTECTED" / "DISCONNECTED"), `tun0` interface metrics, per-process isolated routing, latency (dynamic ping), a central 100% ALRI Red activation button and a shortcut to launch Discord directly.
+  - **SETTINGS**: WireGuard profile management with an import button (`.conf`) and an exclusive **Total Configuration Cleanup** section to delete local profiles and reset data with 1 click.
+  - **LOGS**: Retro-modern terminal console with auto-scroll and a log-clearing button.
+  - **ABOUT**: Version information, ARGLFU v2 license, credits and shortcuts to the technical documentation and repository.
 
-#### 🧹 Como Funciona a Limpeza Total de Configurações e Sessões?
-Se você desejar apagar o perfil salvo, remover credenciais de login ou restaurar o aplicativo ao estado original de fábrica:
-- **No PC (GUI)**: Acesse a aba **CONFIGURAÇÕES** e clique no botão **"LIMPAR TODAS AS CONFIGURAÇÕES E DADOS SALVOS"**. O aplicativo encerra qualquer túnel ativo, exclui `ardc_vpn.conf` e apaga a sessão Proton salva em `~/.protonvpn-session.json` (`%USERPROFILE%\.protonvpn-session.json` no Windows).
-- **No PC (CLI)**: Execute o comando `./ARDiscordBypass_linux -stop` e remova os arquivos locais de perfil e sessão.
-- **No Android (APK)**: Acesse a aba **CONFIGURAÇÕES** e toque no botão **"LIMPAR TODAS AS CONFIGURAÇÕES E DADOS"**. O aplicativo desativa imediatamente a VPN, deleta o arquivo `ardc_vpn.conf` do armazenamento privado do app e limpa o buffer de logs.
+#### 🧹 How Does the Total Cleanup of Settings and Sessions Work?
+If you want to delete the saved profile, remove login credentials or restore the application to its original factory state:
+- **On the PC (GUI)**: Open the **SETTINGS** tab and click the **"CLEAR ALL SETTINGS AND SAVED DATA"** button. The application shuts down any active tunnel, deletes `ardc_vpn.conf` and erases the Proton session saved in `~/.protonvpn-session.json` (`%USERPROFILE%\.protonvpn-session.json` on Windows).
+- **On the PC (CLI)**: Run the command `./ARDiscordBypass_linux -stop` and remove the local profile and session files.
+- **On Android (APK)**: Open the **SETTINGS** tab and tap the **"CLEAR ALL SETTINGS AND DATA"** button. The application immediately disables the VPN, deletes the `ardc_vpn.conf` file from the app's private storage and clears the log buffer.
 
-#### ⌨️ CLI Embutido na Versão GUI (Desktop):
-A versão GUI (`ARDiscordBypass_gui_linux` e `ARDiscordBypass_gui.exe`) **contém a CLI totalmente embutida**. Se executada com parâmetros pelo terminal ou CMD, ela roda instantaneamente em modo headless/console sem abrir a interface gráfica:
+#### ⌨️ CLI Embedded in the GUI Version (Desktop):
+The GUI version (`ARDiscordBypass_gui_linux` and `ARDiscordBypass_gui.exe`) **contains the fully embedded CLI**. If it is run with parameters from the terminal or CMD, it runs instantly in headless/console mode without opening the graphical interface:
 
-| Parâmetro | Descrição |
+| Parameter | Description |
 | :--- | :--- |
-| `(sem argumentos)` | Inicia a interface gráfica moderna Dear ImGui (ou o assistente CLI caso não haja servidor gráfico). |
-| `--cli` | Força a execução puramente em modo de linha de comando no terminal. |
-| `-stop`, `--stop` | **Encerramento total**: Fecha todas as instâncias do Discord, destrói o túnel WireGuard e remove o namespace isolado / WireSock, devolvendo a rede ao estado padrão original. |
-| `-cfg <caminho>`, `--config` | **Configuração personalizada**: Aponta diretamente para qualquer arquivo `.conf` WireGuard no seu disco sem precisar renomear. |
-| `-l`, `--login`, `--proton` | **Renovação de credenciais**: Força um novo login na API do ProtonVPN para gerar chaves e túnel atualizados. |
-| `-h`, `--help` | Exibe o menu de ajuda com todos os parâmetros disponíveis. |
+| `(no arguments)` | Starts the modern Dear ImGui interface (or the CLI wizard if no graphical server is available). |
+| `--cli` | Forces execution purely in command-line mode in the terminal. |
+| `-stop`, `--stop` | **Full shutdown**: Closes every Discord instance, destroys the WireGuard tunnel and removes the isolated namespace / WireSock, returning the network to its original default state. |
+| `-cfg <path>`, `--config` | **Custom configuration**: Points directly to any WireGuard `.conf` file on your disk without having to rename it. |
+| `-l`, `--login`, `--proton` | **Credential renewal**: Forces a new login to the ProtonVPN API to generate updated keys and tunnel. |
+| `-h`, `--help` | Displays the help menu with all available parameters. |
 
-**Exemplos:**
+**Examples:**
 ```bash
-# Desfazer o bypass e fechar tudo:
+# Undo the bypass and close everything:
 ./ARDiscordBypass_linux -stop
 
-# Conectar usando seu próprio arquivo .conf:
-./ARDiscordBypass_linux -cfg ~/Downloads/minha_vpn.conf
+# Connect using your own .conf file:
+./ARDiscordBypass_linux -cfg ~/Downloads/my_vpn.conf
 
-# No Windows (Prompt de Comando ou PowerShell):
+# On Windows (Command Prompt or PowerShell):
 ARDiscordBypass.exe -stop
-ARDiscordBypass.exe -cfg "C:\Users\Nome\Downloads\minha_vpn.conf"
+ARDiscordBypass.exe -cfg "C:\Users\Name\Downloads\my_vpn.conf"
 ```
 
 ---
 
-## 📊 Comparativo: ARDiscordBypass vs Outras Soluções
+## 📊 Comparison: ARDiscordBypass vs Other Solutions
 
-| Recurso / Característica | VPN Global | Client Modificado (Vencord/BetterDiscord) | Sites de Terceiros (Web) | 🚀 **ARDiscordBypass v3.5.0** |
+| Feature / Characteristic | Global VPN | Modified Client (Vencord/BetterDiscord) | Third-Party Sites (Web) | 🚀 **ARDiscordBypass v3.5.0** |
 | :--- | :---: | :---: | :---: | :---: |
-| **Impacto no FPS dos Jogos** | 🔴 Alto Drop de FPS | ⚠️ Pode causar drop | 🔴 Alto (Uso de RAM do Browser) | 🟢 **ZERO (Isolado no Discord)** |
-| **Transmissão Nativa no App** | ✅ Sim | ✅ Sim | ❌ Não (Via Navegador) | ✅ **Sim (100% Oficial)** |
-| **Privacidade da Sua Tela** | ✅ Sim | ✅ Sim | 🔴 NÃO (Risco de monitoramento) | 🟢 **100% Protegido (P2P)** |
-| **Segurança da Conta (TOS)** | ✅ Seguro | 🔴 **Risco de Ban permanente** | ⚠️ Questionável | 🟢 **100% Seguro & Antiban** |
-| **Latência (Ping) nos Jogos** | 🔴 Ping Alto (+100ms) | 🟢 Ping Normal | 🟢 Ping Normal | 🟢 **Ping Nativo (Intocado)** |
-| **Configuração Manual** | 🔴 Exige contas e apps pesados | ⚠️ Exige patch em arquivos | ⚠️ Exige login em sites | 🟢 **Zero Configuração (1 Clique)** |
+| **Impact on Game FPS** | 🔴 High FPS Drop | ⚠️ May cause a drop | 🔴 High (Browser RAM Usage) | 🟢 **ZERO (Isolated to Discord)** |
+| **Native In-App Streaming** | ✅ Yes | ✅ Yes | ❌ No (Via Browser) | ✅ **Yes (100% Official)** |
+| **Privacy of Your Screen** | ✅ Yes | ✅ Yes | 🔴 NO (Monitoring Risk) | 🟢 **100% Protected (P2P)** |
+| **Account Safety (TOS)** | ✅ Safe | 🔴 **Permanent Ban Risk** | ⚠️ Questionable | 🟢 **100% Safe & Antiban** |
+| **Latency (Ping) in Games** | 🔴 High Ping (+100 ms) | 🟢 Normal Ping | 🟢 Normal Ping | 🟢 **Native Ping (Untouched)** |
+| **Manual Configuration** | 🔴 Requires heavy accounts and apps | ⚠️ Requires patching files | ⚠️ Requires logging into sites | 🟢 **Zero Configuration (1 Click)** |
 
 ---
 
-## 📂 Organização do Repositório
+## 📂 Repository Organization
 
 ```
 ARDiscordBypass/
 ├── PC/
-│   ├── main.cpp              ← Ponto de entrada C++20 (responsividade e animações)
-│   ├── ui.h                  ← Engine de UI terminal, Braille dots e TrueColor
-│   ├── CMakeLists.txt        ← CMake do módulo Desktop
-│   ├── build.sh              ← Script de automação Linux (CLI + GUI)
-│   ├── build.bat             ← Script de automação Windows (CLI + GUI)
-│   ├── core/service.h        ← Gerenciador de túnel e processos do Desktop
-│   ├── gui/                  ← Interface gráfica OpenGL Dear ImGui (Dark/Light)
+│   ├── main.cpp              ← C++20 entry point (responsiveness and animations)
+│   ├── ui.h                  ← Terminal UI engine, Braille dots and TrueColor
+│   ├── CMakeLists.txt        ← CMake for the Desktop module
+│   ├── build.sh              ← Linux automation script (CLI + GUI)
+│   ├── build.bat             ← Windows automation script (CLI + GUI)
+│   ├── core/service.h        ← Desktop tunnel and process manager
+│   ├── gui/                  ← Dear ImGui OpenGL graphical interface (Dark/Light)
 │   └── os/
-│       ├── linux/platform.h  ← Namespace WireGuard isolado (`ar-discord-vpn`)
-│       └── windows/platform.h← WireSock WFP e controle de processos Win32
+│       ├── linux/platform.h  ← Isolated WireGuard namespace (`ar-discord-vpn`)
+│       └── windows/platform.h← WireSock WFP and Win32 process control
 │
 ├── tools/
-│   └── proton-confgen/       ← Código-fonte aberto do gerador de perfil Proton (Go 1.22+)
-│       ├── Makefile          ← Script de compilação multi-plataforma
-│       ├── cmd/protonvpn-wg/ ← Ponto de entrada CLI (main.go com DNS fallback)
-│       └── internal/         ← SRP auth, uTLS client, API Proton e WireGuard keygen
+│   └── proton-confgen/       ← Open-source Proton profile generator (Go 1.22+)
+│       ├── Makefile          ← Multi-platform build script
+│       ├── cmd/protonvpn-wg/ ← CLI entry point (main.go with DNS fallback)
+│       └── internal/         ← SRP auth, uTLS client, Proton API and WireGuard keygen
 │
 ├── Mobile/
-│   ├── Android/              ← App Android nativo (Kotlin, VpnService, WireGuard GoBackend)
+│   ├── Android/              ← Native Android app (Kotlin, VpnService, WireGuard GoBackend)
 │   │   └── app/src/main/jniLibs/arm64-v8a/
-│   │       └── libprotonconfgen.so ← Binário nativo gerado a partir de tools/proton-confgen
-│   └── (iOS)/                ← Planejado (NetworkExtension)
+│   │       └── libprotonconfgen.so ← Native binary generated from tools/proton-confgen
+│   └── (iOS)/                ← Planned (NetworkExtension)
 │
-├── DOCS.md                   ← Documentação técnica completa e engenharia de rede
-├── README.md                 ← Guia geral do projeto
-├── ARDiscordBypass_linux     ← Binário CLI compilado Linux (~13 MB tudo-em-um)
-├── ARDiscordBypass_gui_linux ← Binário GUI Desktop Linux com Dear ImGui (~14 MB tudo-em-um)
-├── ARDiscordBypass.exe       ← Binário CLI compilado Windows (~13 MB tudo-em-um)
-├── ARDiscordBypass_gui.exe   ← Binário GUI Desktop Windows com Dear ImGui (~14 MB tudo-em-um)
-└── ARDiscordBypass.apk       ← Aplicativo Android com abas por categorias (~16 MB)
+├── DOCS.md                   ← Full technical documentation and network engineering
+├── README.md                 ← General project guide
+├── ARDiscordBypass_linux     ← Compiled Linux CLI binary (~13 MB all-in-one)
+├── ARDiscordBypass_gui_linux ← Linux Desktop GUI binary with Dear ImGui (~14 MB all-in-one)
+├── ARDiscordBypass.exe       ← Compiled Windows CLI binary (~13 MB all-in-one)
+├── ARDiscordBypass_gui.exe   ← Windows Desktop GUI binary with Dear ImGui (~14 MB all-in-one)
+└── ARDiscordBypass.apk       ← Android app with category tabs (~16 MB)
 ```
 
 ---
 
-## 🔓 Transparência Open-Source: Sobre a Biblioteca `libprotonconfgen.so`
+## 🔓 Open-Source Transparency: About the `libprotonconfgen.so` Library
 
-> ⚠️ **AVISO DE TRANSPARÊNCIA TOTAL: O ARDiscordBypass NÃO possui nenhuma biblioteca fechada, proprietária ou blob binário opaco.**
+> ⚠️ **FULL TRANSPARENCY NOTICE: ARDiscordBypass has NO closed, proprietary library or opaque binary blob.**
 
-Muitos projetos dizem ser código aberto mas embutem binários compilados sem fornecer o código-fonte correspondente. No **ARDiscordBypass**, prezamos pela honestidade técnica e integridade máxima:
+Many projects claim to be open source but embed compiled binaries without providing the corresponding source code. At **ARDiscordBypass**, we value technical honesty and maximum integrity:
 
-1. **Onde está o código-fonte de `libprotonconfgen.so`?**
-   O código-fonte completo está disponível na pasta **[`tools/proton-confgen/`](tools/proton-confgen/)** deste repositório, escrito em **Go puro** e licenciado abertamente.
-2. **Por que o arquivo termina com `.so` e fica em `jniLibs`?**
-   No Android moderno (Android 10+ / 14+), as diretrizes do sistema operacional aplicam **W^X** (*Write XOR Execute*) e políticas do **SELinux**:
-   - É proibido executar binários extraídos dentro de pastas privadas (`/data/data/...`) sem permissão de Root (`EACCES: Permission denied`).
-   - A única forma nativa e segura recomendada pela documentação do Android para executar um binário compilado de apoio é empacotá-lo na pasta `jniLibs/<abi>/` com a nomenclatura de biblioteca do sistema (`lib*.so`) e `useLegacyPackaging = true`.
-   - Ao instalar o APK, o próprio sistema operacional Android extrai o arquivo para a partição protegida de bibliotecas `/data/app/.../lib/arm64/` com **permissões reais de execução (`+x`)**, permitindo que o app faça o login e gere o perfil WireGuard de forma segura e autônoma.
-3. **Como recompilar o `.so` você mesmo a partir do código Go:**
+1. **Where is the source code for `libprotonconfgen.so`?**
+   The complete source code is available in the **[`tools/proton-confgen/`](tools/proton-confgen/)** folder of this repository, written in **pure Go** and openly licensed.
+2. **Why does the file end in `.so` and live in `jniLibs`?**
+   On modern Android (Android 10+ / 14+), the operating system guidelines enforce **W^X** (*Write XOR Execute*) and **SELinux** policies:
+   - Executing binaries extracted inside private folders (`/data/data/...`) without Root permission is forbidden (`EACCES: Permission denied`).
+   - The only native and secure way recommended by the Android documentation to run a compiled support binary is to package it in the `jniLibs/<abi>/` folder with the system library naming convention (`lib*.so`) and `useLegacyPackaging = true`.
+   - When the APK is installed, the Android operating system itself extracts the file into the protected library partition `/data/app/.../lib/arm64/` with **real execution permissions (`+x`)**, allowing the app to log in and generate the WireGuard profile securely and autonomously.
+3. **How to rebuild the `.so` yourself from the Go code:**
    ```bash
    cd tools/proton-confgen
    CGO_ENABLED=0 GOOS=android GOARCH=arm64 go build -ldflags "-s -w" -o libprotonconfgen.so cmd/protonvpn-wg/main.go
    cp libprotonconfgen.so ../../Mobile/Android/app/src/main/jniLibs/arm64-v8a/libprotonconfgen.so
    ```
-   Qualquer pessoa pode auditar o código Go, recompilar e verificar a exata correspondência das instruções e chamadas de rede.
+   Anyone can audit the Go code, recompile and verify the exact correspondence of instructions and network calls.
 
 ---
 
-## 🛠️ Como Compilar
+## 🛠️ How to Build
 
-Para informações detalhadas sobre arquitetura, protocolos e compilação manual passo a passo em todas as plataformas, consulte o [**DOCS.md**](DOCS.md).
+For detailed information about architecture, protocols and step-by-step manual compilation on every platform, see [**DOCS.md**](DOCS.md).
 
-### Linux (Nativo)
+### Linux (Native)
 ```bash
 cd PC
 chmod +x build.sh
@@ -226,58 +226,58 @@ chmod +x build.sh
 ```
 
 ### Windows (MinGW / CMD)
-Execute `build.bat` dentro da pasta `PC/` para compilação automatizada com o motor embutido:
+Run `build.bat` inside the `PC/` folder for automated compilation with the embedded engine:
 ```cmd
 cd PC
 build.bat
-:: Ou para compilar também a GUI:
+:: Or to also build the GUI:
 build.bat --gui
 ```
-*(Para compilação manual detalhada via MinGW/GCC com `objcopy`, consulte a Seção 6.2 do [**DOCS.md**](DOCS.md)).*
+*(For detailed manual compilation via MinGW/GCC with `objcopy`, see Section 6.2 of [**DOCS.md**](DOCS.md).)*
 
-### Android (APK & Motor Go)
+### Android (APK & Go Engine)
 ```bash
-# 1. (Opcional) Recompilar a biblioteca nativa Go do Proton:
+# 1. (Optional) Rebuild the native Go Proton library:
 cd tools/proton-confgen
 CGO_ENABLED=0 GOOS=android GOARCH=arm64 go build -ldflags "-s -w" -o libprotonconfgen.so cmd/protonvpn-wg/main.go
 cp libprotonconfgen.so ../../Mobile/Android/app/src/main/jniLibs/arm64-v8a/libprotonconfgen.so
 cd ../..
 
-# 2. Compilar o aplicativo Android com Gradle:
+# 2. Build the Android application with Gradle:
 cd Mobile/Android
 ./gradlew assembleDebug
-# Gera o arquivo: app/build/outputs/apk/debug/app-debug.apk
+# Generates the file: app/build/outputs/apk/debug/app-debug.apk
 ```
 
 ---
 
-## 🛡️ Segurança & Antiban
+## 🛡️ Security & Antiban
 
-O **ARDiscordBypass** opera em conformidade estrita com a segurança do usuário:
-- **Zero Injeção**: Não há injeção de código, DLL hijacking ou hooking em memória.
-- **Zero Modificação**: Nenhum arquivo do Discord (`app.asar`, recursos ou instalador) é modificado.
-- O bypass atua exclusivamente na camada de transporte de rede, criando uma rota dedicada para os pacotes de mídia do Discord através de criptografia padrão da indústria (ChaCha20-Poly1305).
-
----
-
-## 🤝 Contribuições
-
-Contribuições são bem-vindas! Sinta-se à vontade para abrir uma [Issue](https://github.com/alrigroup/ARDiscordBypass/issues) ou enviar um [Pull Request](https://github.com/alrigroup/ARDiscordBypass/pulls).
+**ARDiscordBypass** operates in strict compliance with user safety:
+- **Zero Injection**: There is no code injection, DLL hijacking or in-memory hooking.
+- **Zero Modification**: No Discord file (`app.asar`, resources or installer) is modified.
+- The bypass acts exclusively at the network transport layer, creating a dedicated route for Discord media packets through industry-standard encryption (ChaCha20-Poly1305).
 
 ---
 
-## 📄 Licença
+## 🤝 Contributions
 
-Este projeto é protegido sob os termos da licença **ARGLFU (ALRI GROUP LICENSE FREE USE) Version 2 – 2026**.
+Contributions are welcome! Feel free to open an [Issue](https://github.com/alrigroup/ARDiscordBypass/issues) or submit a [Pull Request](https://github.com/alrigroup/ARDiscordBypass/pulls).
 
-- 🟢 **Uso e Distribuição**: Gratuito para uso pessoal e não comercial em sua forma original.
-- 🔴 **Proibição de Modificação / Comercialização**: Vedada a venda, alteração sem autorização ou exploração comercial deste código.
+---
 
-Consulte o arquivo [LICENSE](LICENSE) para maiores informações.
+## 📄 License
+
+This project is protected under the terms of the **ARGLFU (ALRI GROUP LICENSE FREE USE) Version 2 – 2026** license.
+
+- 🟢 **Use and Distribution**: Free for personal, non-commercial use in its original form.
+- 🔴 **Prohibition of Modification / Commercialization**: Selling, altering without authorization or commercially exploiting this code is forbidden.
+
+See the [LICENSE](LICENSE) file for more information.
 
 <br />
 
 <p align="center">
   <b>ALRI GROUP</b> — <i>Technology & Software Architecture</i><br>
-  Copyright © 2020-2026 ALRI Group. Todos os direitos reservados.
+  Copyright © 2020-2026 ALRI Group. All rights reserved.
 </p>
