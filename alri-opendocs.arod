@@ -8,17 +8,17 @@
     "version": "3.5.0",
     "license": "ARGLFU",
     "status": "stable",
-    "updated_at": "2026-12-10T22:44:58.000Z",
+    "updated_at": "2026-12-11T01:42:18.000Z",
     "tags": [],
-    "description": "A versão 3.5.0 foi completamente reescrita em C++20 nativo e Kotlin, substituindo o antigo sistema SOCKS5 por um túnel WireGuard de alta performance isolado por processo (Per-App / Per-Process Split-Tunneling):",
+    "description": "Version 3.5.0 was completely rewritten in native C++20 and Kotlin, replacing the old SOCKS5 system with a high-performance WireGuard tunnel isolated per process (Per-App / Per-Process Split-Tunneling):",
     "lead": "alexsanderalri"
   },
-  "executive_summary": "A versão 3.5.0 foi completamente reescrita em C++20 nativo e Kotlin, substituindo o antigo sistema SOCKS5 por um túnel WireGuard de alta performance isolado por processo (Per-App / Per-Process Split-Tunneling):",
+  "executive_summary": "Version 3.5.0 was completely rewritten in native C++20 and Kotlin, replacing the old SOCKS5 system with a high-performance WireGuard tunnel isolated per process (Per-App / Per-Process Split-Tunneling):",
   "chapters": [
     {
-      "id": "documentacao-tecnica-ardiscordbypass-v3-5-0",
+      "id": "technical-documentation-ardiscordbypass-v3-5-0",
       "order": 1,
-      "title": "📚 Documentação Técnica — ARDiscordBypass v3.5.0",
+      "title": "📚 Technical Documentation — ARDiscordBypass v3.5.0",
       "sections": [
         {
           "id": "overview",
@@ -28,7 +28,7 @@
             {
               "type": "callout",
               "variant": "note",
-              "text": "Documentação de Engenharia de Sistemas, Arquitetura e Protocolos de Rede ALRI GROUP (ALRI Technology Ecosystem) — Versão 3.5.0 (2026)"
+              "text": "Systems Engineering, Architecture and Network Protocol Documentation ALRI GROUP (ALRI Technology Ecosystem) — Version 3.5.0 (2026)"
             },
             {
               "type": "divider"
@@ -36,38 +36,38 @@
           ]
         },
         {
-          "id": "indice-geral",
+          "id": "general-index",
           "order": 2,
-          "title": "📑 Índice Geral",
+          "title": "📑 General Index",
           "blocks": [
             {
               "type": "list",
               "ordered": true,
               "items": [
-                "Visão Geral & Arquitetura do Sistema",
-                "Estrutura do Repositório",
-                "Módulo PC (Desktop)",
+                "System Overview & Architecture",
+                "Repository Structure",
+                "PC Module (Desktop)",
                 "– 3.1 Linux — Network Namespace (netns) & WireGuard",
-                "– 3.2 Windows — Windows Filtering Platform (WFP) & Execução Segura (CreateProcessW)",
-                "– 3.3 Camada de Interface & UX CLI (C++20)",
-                "– 3.4 Parâmetros de Linha de Comando (CLI Parser)",
-                "– 3.5 Edição Gráfica (Dear ImGui + OpenGL)",
-                "– 3.6 Arquitetura de Binário Único Autocontido (Embedded Binary Auto-Extraction)",
-                "– 3.7 Handshake SRP, Normalização de Credenciais & Mapeamento de Erros",
-                "Módulo Mobile",
-                "– 4.1 Android — VpnService com GoBackend WireGuard",
-                "– 4.2 Split-Tunneling por Identificador de Pacote",
-                "– 4.3 Quick Settings Tile & Atualizador Assíncrono",
-                "– 4.4 Autenticação Proton In-App via Biblioteca Nativa (libprotonconfgen.so)",
-                "– 4.5 Futuro: iOS Engine (NetworkExtension)",
-                "Infraestrutura do Túnel & Criptografia",
-                "Instruções de Compilação & Build",
-                "– 6.1 Build Linux nativo com CMake & Objcopy",
-                "– 6.2 Cross-compile MinGW para Windows com Objeto Embutido",
-                "– 6.3 Build do APK Android",
-                "– 6.4 Compilação do Motor Go para Android (libprotonconfgen.so)",
-                "Segurança, Antiban e Relatórios VirusTotal",
-                "Licença & Termos de Uso"
+                "– 3.2 Windows — Windows Filtering Platform (WFP) & Secure Execution (CreateProcessW)",
+                "– 3.3 Interface Layer & CLI UX (C++20)",
+                "– 3.4 Command-Line Parameters (CLI Parser)",
+                "– 3.5 Graphical Edition (Dear ImGui + OpenGL)",
+                "– 3.6 Self-Contained Single Binary Architecture (Embedded Binary Auto-Extraction)",
+                "– 3.7 SRP Handshake, Credential Normalization & Error Mapping",
+                "Mobile Module",
+                "– 4.1 Android — VpnService with WireGuard GoBackend",
+                "– 4.2 Split-Tunneling by Package Identifier",
+                "– 4.3 Quick Settings Tile & Asynchronous Updater",
+                "– 4.4 In-App Proton Authentication via Native Library (libprotonconfgen.so) — 100% Open-Source",
+                "– 4.5 Future: iOS Engine (NetworkExtension)",
+                "Tunnel Infrastructure & Cryptography",
+                "Compilation & Build Instructions",
+                "– 6.1 Native Linux Build with CMake & Objcopy",
+                "– 6.2 MinGW Cross-compile for Windows with Embedded Object",
+                "– 6.3 Android APK Build",
+                "– 6.4 Go Engine Compilation for Android (libprotonconfgen.so)",
+                "Security, Antiban and VirusTotal Reports",
+                "License & Terms of Use"
               ]
             },
             {
@@ -76,18 +76,18 @@
           ]
         },
         {
-          "id": "1-visao-geral-arquitetura-do-sistema",
+          "id": "1-system-overview-architecture",
           "order": 3,
-          "title": "1. Visão Geral & Arquitetura do Sistema",
+          "title": "1. System Overview & Architecture",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "O ARDiscordBypass v3.5.0 foi concebido para contornar instabilidades e bloqueios de infraestrutura de mídia RTC (WebRTC) e transmissões de tela/vídeo do Discord no território brasileiro, sem afetar o tráfego global da máquina e sem necessitar de VPN de sistema integral."
+              "text": "ARDiscordBypass v3.5.0 was designed to work around instabilities and infrastructure blocks affecting Discord RTC (WebRTC) media and screen/video broadcasts on Brazilian territory, without affecting the machine's global traffic and without requiring a full system VPN."
             },
             {
               "type": "code",
               "language": "",
-              "code": "                              [ Aplicações do Sistema ]\n                   WhatsApp / Navegadores / Jogos / Steam / Spotify\n                                         │\n                                         ▼ (Conexão Direta à Internet)\n                             ┌───────────────────────┐\n                             │  Interface WAN Nativa │  (0ms de latência extra)\n                             └───────────────────────┘\n                                         ▲\n      [ Discord Desktop / Mobile ]       │\n                   │                     │\n                   ▼ (Roteamento Seletivo)│\n      ┌─────────────────────────┐        │\n      │ ARDiscordBypass Engine  │────────┘ (Split-Tunneling Estrito)\n      │  (WireGuard Isolated)   │\n      └────────────┬────────────┘\n                   │\n                   ▼ (Túnel UDP Criptografado ChaCha20-Poly1305)\n      ┌─────────────────────────┐\n      │   Servidor WireGuard    │\n      │   (Gateway de Mídia)    │\n      └─────────────────────────┘"
+              "code": "                              [ System Applications ]\n                   WhatsApp / Browsers / Games / Steam / Spotify\n                                          │\n                                          ▼ (Direct Internet Connection)\n                              ┌───────────────────────┐\n                              │   Native WAN Interface │  (0 ms of extra latency)\n                              └───────────────────────┘\n                                          ▲\n      [ Discord Desktop / Mobile ]        │\n                   │                      │\n                   ▼ (Selective Routing)  │\n      ┌─────────────────────────┐         │\n      │ ARDiscordBypass Engine  │─────────┘ (Strict Split-Tunneling)\n      │  (WireGuard Isolated)   │\n      └────────────┬────────────┘\n                   │\n                   ▼ (ChaCha20-Poly1305 Encrypted UDP Tunnel)\n      ┌─────────────────────────┐\n      │   WireGuard Server      │\n      │   (Media Gateway)       │\n      └─────────────────────────┘"
             },
             {
               "type": "divider"
@@ -95,18 +95,18 @@
           ]
         },
         {
-          "id": "2-estrutura-do-repositorio",
+          "id": "2-repository-structure",
           "order": 4,
-          "title": "2. Estrutura do Repositório",
+          "title": "2. Repository Structure",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "O projeto é estruturado em domínios isolados por plataforma com código 100% aberto:"
+              "text": "The project is structured into isolated platform domains with 100% open code:"
             },
             {
               "type": "code",
               "language": "",
-              "code": "ARDiscordBypass/\n├── DOCS.md                     # Esta documentação técnica de engenharia\n├── README.md                   # Apresentação do projeto e guia do usuário\n├── LICENSE                     # Termos da licença ARGLFU v2\n├── logo.png                    # Identidade visual oficial ALRI\n├── ARDiscordBypass_linux       # Executável CLI Linux x86_64 (Single Standalone com gerador embutido)\n├── ARDiscordBypass_gui_linux   # Executável GUI Desktop Linux com CLI embutido e Dear ImGui\n├── ARDiscordBypass.exe         # Executável CLI Windows x64 (Single Standalone com gerador embutido)\n├── ARDiscordBypass_gui.exe     # Executável GUI Desktop Windows com CLI embutido e Dear ImGui\n├── ARDiscordBypass.apk         # Aplicativo Android compilado\n│\n├── PC/                         # Solução Desktop em C++20 Nativo\n│   ├── CMakeLists.txt          # Configuração CMake do módulo PC (com regras objcopy de embedding)\n│   ├── build.sh                # Script de compilação automatizada Linux\n│   ├── build.bat               # Script de compilação automatizada Windows\n│   ├── main.cpp                # Ponto de entrada, verificador e renderizador CLI\n│   ├── ui.h                    # Paleta TrueColor ANSI, Braille spinners e responsividade\n│   ├── core/service.h          # Gerenciador de túnel, resolução multi-path e processos\n│   ├── bin/                    # Binários auxiliares utilizados na etapa de build/linkagem\n│   │   ├── proton-confgen      # Binário ELF x86_64 para linkagem estática no Linux\n│   │   ├── proton-confgen.exe  # Binário PE x64 para linkagem estática no Windows\n│   │   ├── wiresock-client.exe # Cliente de injeção WFP WireGuard para Windows\n│   │   └── ws_driver.sys       # Driver de kernel de filtragem WFP\n│   ├── gui/                    # Interface gráfica OpenGL Dear ImGui (Dark/Light)\n│   │   ├── app_window.cpp      # Janela principal, modais de setup, notas e créditos\n│   │   ├── app_window.h        # Cabeçalho da aplicação GUI\n│   │   ├── widgets.h           # Componentes visuais personalizados\n│   │   └── style.h             # Paleta de cores ALRI Red e temas\n│   └── os/\n│       ├── linux/platform.h    # Namespaces (`netns`), auto-extração (~/.local/share) e WireGuard\n│       └── windows/platform.h  # CreateProcessW nativo, auto-extração (%LOCALAPPDATA%) e WFP WireSock\n│\n├── tools/                      # Ferramentas Auxiliares de Código Aberto\n│   └── proton-confgen/         # Código-Fonte do Motor Proton / SRP (Go 1.22+)\n│       ├── Makefile            # Automação de builds multi-plataforma\n│       ├── cmd/protonvpn-wg/   # Ponto de entrada CLI (main.go com DNS fallback)\n│       ├── internal/auth/      # Handshake SRP oficial da Proton e renovação de sessão\n│       ├── internal/api/       # Transporte HTTP/TLS com emulação uTLS\n│       ├── internal/vpn/       # Descoberta de servidores internacionais gratuitos\n│       └── internal/wireguard/ # Geração de chaves Curve25519 e perfil ardc_vpn.conf\n│\n└── Mobile/                     # Soluções Mobile Nativas\n    └── Android/                # App Android (Kotlin, Jetpack, WireGuard GoBackend)\n        ├── app/\n        │   ├── build.gradle.kts\n        │   └── src/main/\n        │       ├── AndroidManifest.xml\n        │       ├── jniLibs/arm64-v8a/\n        │       │   └── libprotonconfgen.so         # Binário nativo compilado de tools/proton-confgen\n        │       ├── java/com/alrigroup/ardcb/\n        │       │   ├── MainActivity.kt             # Terminal interativo OLED, abas e diálogos\n        │       │   ├── service/DiscordVpnService.kt# VpnService em primeiro plano\n        │       │   ├── tunnel/WireGuardConfigManager.kt # Split-tunneling por UID\n        │       │   ├── tunnel/ProtonAuthManager.kt # Orquestrador nativo do gerador Go\n        │       │   ├── tile/BypassQuickTile.kt     # Botão nas Configurações Rápidas\n        │       │   └── updater/UpdateChecker.kt    # Validador de releases assíncrono\n        │       └── res/                            # Layouts terminal, cores e temas\n        ├── gradle/\n        └── build.gradle.kts"
+              "code": "ARDiscordBypass/\n├── DOCS.md                     # This technical engineering documentation\n├── README.md                   # Project presentation and user guide\n├── LICENSE                     # ARGLFU v2 license terms\n├── logo.png                    # Official ALRI visual identity\n├── ARDiscordBypass_linux       # Linux x86_64 CLI executable (Single Standalone with embedded generator)\n├── ARDiscordBypass_gui_linux   # Linux Desktop GUI executable with embedded CLI and Dear ImGui\n├── ARDiscordBypass.exe         # Windows x64 CLI executable (Single Standalone with embedded generator)\n├── ARDiscordBypass_gui.exe     # Windows Desktop GUI executable with embedded CLI and Dear ImGui\n├── ARDiscordBypass.apk         # Compiled Android application\n│\n├── PC/                         # Native C++20 Desktop Solution\n│   ├── CMakeLists.txt          # CMake configuration of the PC module (with objcopy embedding rules)\n│   ├── build.sh                # Automated Linux build script\n│   ├── build.bat               # Automated Windows build script\n│   ├── main.cpp                # Entry point, verifier and CLI renderer\n│   ├── ui.h                    # ANSI TrueColor palette, Braille spinners and responsiveness\n│   ├── core/service.h          # Tunnel manager, multi-path resolution and processes\n│   ├── bin/                    # Auxiliary binaries used in the build/link step\n│   │   ├── proton-confgen      # x86_64 ELF binary for static linking on Linux\n│   │   ├── proton-confgen.exe  # x64 PE binary for static linking on Windows\n│   │   ├── wiresock-client.exe # WFP WireGuard injection client for Windows\n│   │   └── ws_driver.sys       # WFP filtering kernel driver\n│   ├── gui/                    # Dear ImGui OpenGL graphical interface (Dark/Light)\n│   │   ├── app_window.cpp      # Main window, setup modals, notes and credits\n│   │   ├── app_window.h        # GUI application header\n│   │   ├── widgets.h           # Custom visual components\n│   │   └── style.h             # ALRI Red color palette and themes\n│   └── os/\n│       ├── linux/platform.h    # Namespaces (`netns`), auto-extraction (~/.local/share) and WireGuard\n│       └── windows/platform.h  # Native CreateProcessW, auto-extraction (%LOCALAPPDATA%) and WFP WireSock\n│\n├── tools/                      # Open-Source Auxiliary Tools\n│   └── proton-confgen/         # Proton / SRP Engine Source Code (Go 1.22+)\n│       ├── Makefile            # Multi-platform build automation\n│       ├── cmd/protonvpn-wg/   # CLI entry point (main.go with DNS fallback)\n│       ├── internal/auth/      # Official Proton SRP handshake and session renewal\n│       ├── internal/api/       # HTTP/TLS transport with uTLS emulation\n│       ├── internal/vpn/       # Discovery of free international servers\n│       └── internal/wireguard/ # Curve25519 key generation and ardc_vpn.conf profile\n│\n└── Mobile/                     # Native Mobile Solutions\n    └── Android/                # Android App (Kotlin, Jetpack, WireGuard GoBackend)\n        ├── app/\n        │   ├── build.gradle.kts\n        │   └── src/main/\n        │       ├── AndroidManifest.xml\n        │       ├── jniLibs/arm64-v8a/\n        │       │   └── libprotonconfgen.so         # Native binary compiled from tools/proton-confgen\n        │       ├── java/com/alrigroup/ardcb/\n        │       │   ├── MainActivity.kt             # Interactive OLED terminal, tabs and dialogs\n        │       │   ├── service/DiscordVpnService.kt# Foreground VpnService\n        │       │   ├── tunnel/WireGuardConfigManager.kt # Split-tunneling by UID\n        │       │   ├── tunnel/ProtonAuthManager.kt # Native orchestrator of the Go generator\n        │       │   ├── tile/BypassQuickTile.kt     # Quick Settings button\n        │       │   └── updater/UpdateChecker.kt    # Asynchronous release validator\n        │       └── res/                            # Terminal layouts, colors and themes\n        ├── gradle/\n        └── build.gradle.kts"
             },
             {
               "type": "divider"
@@ -114,9 +114,9 @@
           ]
         },
         {
-          "id": "3-modulo-pc-desktop",
+          "id": "3-pc-module-desktop",
           "order": 5,
-          "title": "3. Módulo PC (Desktop)",
+          "title": "3. PC Module (Desktop)",
           "blocks": [
             {
               "type": "heading",
@@ -125,164 +125,164 @@
             },
             {
               "type": "paragraph",
-              "text": "No Linux, a técnica padrão de VPN altera a tabela de roteamento da máquina (ip route replace default), afetando todos os programas abertos. O ARDiscordBypass utiliza a funcionalidade de Network Namespaces do kernel Linux (ip netns):"
+              "text": "On Linux, the standard VPN technique changes the machine's routing table (ip route replace default), affecting every open program. ARDiscordBypass uses the Linux kernel Network Namespaces feature (ip netns):"
             },
             {
               "type": "list",
               "ordered": true,
               "items": [
-                "Criação do Namespace Isolado: Um namespace chamado ar-discord-vpn é criado via ip netns add ar-discord-vpn.",
-                "Interface WireGuard Virtual: Uma interface wg-ardc é instanciada e movida para o namespace:",
-                "Endereçamento e Roteamento Dedicado: Dentro do namespace, atribui-se o IP privado 10.7.0.2/24 e define-se a rota padrão para a interface WireGuard.",
-                "Execução sem Vazamento: O binário do Discord (nativo, Flatpak ou Snap) é lançado dentro do namespace via:",
-                "Dessa forma, apenas o Discord e seus subprocessos Electron navegam pelo túnel; todos os demais softwares do Linux continuam conectados via Ethernet/Wi-Fi normal."
+                "Creation of the Isolated Namespace: A namespace named ar-discord-vpn is created via ip netns add ar-discord-vpn.",
+                "Virtual WireGuard Interface: A wg-ardc interface is instantiated and moved into the namespace:",
+                "Addressing and Dedicated Routing: Inside the namespace, the private IP 10.7.0.2/24 is assigned and the default route is set to the WireGuard interface.",
+                "Leak-Free Execution: The Discord binary (native, Flatpak or Snap) is launched inside the namespace via:",
+                "This way, only Discord and its Electron child processes travel through the tunnel; every other Linux software keeps connecting through the normal Ethernet/Wi-Fi."
               ]
             },
             {
               "type": "heading",
               "level": 3,
-              "text": "3.2 Windows — Windows Filtering Platform (WFP) & Execução Segura (CreateProcessW)"
+              "text": "3.2 Windows — Windows Filtering Platform (WFP) & Secure Execution (CreateProcessW)"
             },
             {
               "type": "paragraph",
-              "text": "No Windows, namespaces de rede não existem no mesmo formato do Linux. A solução de nível profissional é implementada através do Windows Filtering Platform (WFP) com motor WireSock, gerenciado por chamadas diretas da Win32 API:"
+              "text": "On Windows, network namespaces do not exist in the same format as on Linux. The professional-grade solution is implemented through the Windows Filtering Platform (WFP) with the WireSock engine, managed by direct calls to the Win32 API:"
             },
             {
               "type": "list",
               "ordered": true,
               "items": [
-                "Filtro em Modo Kernel (ws_driver.sys): O WireSock intercepta pacotes na camada de transporte (WFP) antes que atinjam a pilha NDIS do Windows.",
-                "Diretiva de Isolamento de Aplicação: O arquivo de configuração gerado dinamicamente define:",
-                "Execução Segura de Subprocessos via Win32 API (CreateProcessW vs _popen):",
-                "– Vulnerabilidade do _popen Clássico: A função tradicional _popen repassa a linha de comando para o interpretador de lote cmd.exe /c \"...\". O cmd.exe possui regras complexas de manipulação de aspas duplas, removendo aspas externas quando detecta múltiplos argumentos citados (quebrando caminhos com espaços como C:\\Program Files\\...). Adicionalmente, caracteres especiais em senhas fortes (tais como &, %, ^, <, >, |) são interpretados como operadores de redirecionamento ou variáveis de ambiente pelo shell, corrompendo a autenticação SRP.",
-                "– Solução Nativa Robusta (CreateProcessW + Anonymous Pipes): O ARDiscordBypass substituiu totalmente chamadas de shell por invocação direta de processo através de CreateProcessW:",
-                "– Argumentos formatados com escape seguro de aspas duplas.",
-                "– Criação de canais anônimos unidirecionais (CreatePipe) com atributo de segurança bInheritHandle = TRUE para capturar stdout e stderr.",
-                "– Flag CREATE_NO_WINDOW, eliminando qualquer piscada indesejada de janela preta do console para o usuário final.",
-                "– Leitura não-bloqueante em streaming via ReadFile (buffers de 4 KB), alimentando os callbacks de progresso em tempo real da interface gráfica e do terminal.",
-                "Desanexação de Handles e Limpeza de Console: O processo do Discord e do WireSock são instanciados com as flags DETACHED_PROCESS e CREATE_BREAKAWAY_FROM_JOB, redirecionando handles residuais para NUL. Isso impede qualquer vazamento de logs do Electron no console do bypass."
+                "Kernel-Mode Filter (ws_driver.sys): WireSock intercepts packets at the transport layer (WFP) before they reach the Windows NDIS stack.",
+                "Application Isolation Directive: The dynamically generated configuration file defines:",
+                "Secure Subprocess Execution via the Win32 API (CreateProcessW vs _popen):",
+                "– Vulnerability of the Classic _popen: The traditional _popen function forwards the command line to the batch interpreter cmd.exe /c \"...\". cmd.exe has complex double-quote handling rules, stripping outer quotes when it detects multiple quoted arguments (breaking paths with spaces such as C:\\Program Files\\...). Additionally, special characters in strong passwords (such as &, %, ^, <, >, |) are interpreted as redirection operators or environment variables by the shell, corrupting the SRP authentication.",
+                "– Robust Native Solution (CreateProcessW + Anonymous Pipes): ARDiscordBypass fully replaced shell calls with direct process invocation through CreateProcessW:",
+                "– Arguments formatted with safe double-quote escaping.",
+                "– Creation of unidirectional anonymous channels (CreatePipe) with the bInheritHandle = TRUE security attribute to capture stdout and stderr.",
+                "– CREATE_NO_WINDOW flag, eliminating any unwanted flash of a black console window for the end user.",
+                "– Non-blocking streaming reads via ReadFile (4 KB buffers), feeding the real-time progress callbacks of the graphical interface and the terminal.",
+                "Handle Detachment and Console Cleanup: The Discord and WireSock processes are instantiated with the DETACHED_PROCESS and CREATE_BREAKAWAY_FROM_JOB flags, redirecting residual handles to NUL. This prevents any leak of Electron logs into the bypass console."
               ]
             },
             {
               "type": "heading",
               "level": 3,
-              "text": "3.3 Camada de Interface & UX CLI (C++20)"
+              "text": "3.3 Interface Layer & CLI UX (C++20)"
             },
             {
               "type": "list",
               "ordered": false,
               "items": [
-                "Detecção de Dimensão do Terminal: Realizada via ioctl(TIOCGWINSZ) no Linux e GetConsoleScreenBufferInfo no Windows.",
-                "Renderização Adaptativa: Alterna entre a arte ASCII completa (para telas ≥ 80 colunas) e a arte compactada (para terminais estreitos), prevenindo quebras visuais.",
-                "Animações de Escrita e Loading: A logo é construída em camadas com efeitos de pulso de brilho e os spinners operam assincronamente através de std::async e std::atomic<bool>."
+                "Terminal Dimension Detection: Performed via ioctl(TIOCGWINSZ) on Linux and GetConsoleScreenBufferInfo on Windows.",
+                "Adaptive Rendering: Switches between the full ASCII art (for screens ≥ 80 columns) and the compacted art (for narrow terminals), preventing visual breaks.",
+                "Typing and Loading Animations: The logo is built in layers with brightness pulse effects and the spinners operate asynchronously through std::async and std::atomic<bool>."
               ]
             },
             {
               "type": "heading",
               "level": 3,
-              "text": "3.4 Parâmetros de Linha de Comando (CLI Parser)"
+              "text": "3.4 Command-Line Parameters (CLI Parser)"
             },
             {
               "type": "paragraph",
-              "text": "O ponto de entrada PC/main.cpp processa argumentos de linha de comando:"
+              "text": "The PC/main.cpp entry point processes command-line arguments:"
             },
             {
               "type": "list",
               "ordered": false,
               "items": [
-                "-stop, --stop: Executa stopBypass(), enviando sinais de terminação a processos órfãos (ip netns pids), eliminando instâncias do Discord, destruindo interfaces wg-ardc, removendo o namespace ar-discord-vpn (ou o serviço WireSock no Windows) e limpando travas singleton (SingletonLock, SingletonCookie, SingletonSocket).",
-                "-cfg <path>, --config <path>: Permite apontar para qualquer arquivo de configuração WireGuard arbitrário, ignorando a renovação automática da ProtonVPN e injetando as diretivas necessárias de interface e MTU.",
-                "-l, --login, --proton: Força reautenticação interativa via SRP com o utilitário proton-confgen.",
-                "-h, --help: Exibe a especificação de sintaxe e exemplos de uso."
+                "-stop, --stop: Runs stopBypass(), sending termination signals to orphan processes (ip netns pids), killing Discord instances, destroying wg-ardc interfaces, removing the ar-discord-vpn namespace (or the WireSock service on Windows) and clearing singleton locks (SingletonLock, SingletonCookie, SingletonSocket).",
+                "-cfg <path>, --config <path>: Allows pointing to any arbitrary WireGuard configuration file, skipping ProtonVPN automatic renewal and injecting the required interface and MTU directives.",
+                "-l, --login, --proton: Forces interactive reauthentication via SRP with the proton-confgen utility.",
+                "-h, --help: Displays the syntax specification and usage examples."
               ]
             },
             {
               "type": "heading",
               "level": 3,
-              "text": "3.5 Edição Gráfica (Dear ImGui + OpenGL)"
+              "text": "3.5 Graphical Edition (Dear ImGui + OpenGL)"
             },
             {
               "type": "paragraph",
-              "text": "A variante gráfica opcional (PC/gui/) fornece uma experiência visual moderna e reativa, compartilhando o mesmo Design System do aplicativo Android:"
+              "text": "The optional graphical variant (PC/gui/) provides a modern, reactive visual experience sharing the same Design System as the Android application:"
             },
             {
               "type": "list",
               "ordered": false,
               "items": [
-                "Unificação Visual (Light / Dark Mode idêntico ao Android):",
-                "– Dark Mode: Fundo 100% OLED Pure Black (#000000), superfície #0A0A0A, cards #121212, bordas #242424 e realce em Vermelho ALRI (#E50914).",
-                "– Light Mode: Superfície clara #F8FAFC, cards #F1F5F9, bordas #E2E8F0 e tipografia de alto contraste #0F172A.",
-                "– Botão de alternância instantânea no cabeçalho com ícones procedurais de sol/lua.",
-                "Logo Oficial Incorporada na Compilação:",
-                "– A imagem da logo ALRI (logo.png) é convertida em array binário C (logo_data.h) e compilada diretamente no executável. O carregamento ocorre via stb_image para textura RGBA OpenGL em memória, tornando o executável 100% autocontido (independente de arquivos externos na pasta).",
-                "Ícones Vetoriais Procedurais (Zero Glifos Corrompidos ?):",
-                "– Eliminação de dependência de emojis de fontes UTF-8 externas que causavam pontos de interrogação no Linux. Os ícones (Play, Stop, Sol, Lua, Check, Status) são desenhados diretamente pelo motor vetorial ImDrawList.",
-                "Animações Fluidas de Loading & Status:",
-                "– Spinner Circular Rotativo: Arco suave girando a 60 FPS durante operações assíncronas.",
-                "– Ponto Pulsante de Status: Anel dinâmico em onda senoidal no indicador de túnel ativo.",
-                "– Barra de Progresso Indeterminada: Efeito shimmer com transição contínua.",
-                "– Terminal Retrô com Cursor Piscante: Exibição de logs em caixa monospace com prompt alri@ardcb:~$ e cursor piscante a cada 500ms.",
-                "Renderização e Backends:",
-                "– No Linux: GLFW 3 + OpenGL 3 com suspensão de eventos ociosa (glfwWaitEventsTimeout), mantendo 0% de uso de CPU/GPU em repouso.",
-                "– No Windows: Win32 puro (imgui_impl_win32) + OpenGL 3, gerando um binário 100% estático sem exigir nenhuma DLL adicional.",
-                "Assincronia & Responsividade: A inicialização do túnel, negociação e testes de rede ocorrem em threads dedicadas (std::async), mantendo a UI fluida e sem travamentos (\"Não Respondendo\").",
-                "Seletor Nativo de Arquivos: Integração com as caixas de diálogo do sistema operacional (GetOpenFileNameW no Windows e zenity / kdialog no Linux)."
+                "Visual Unification (Light / Dark Mode identical to Android):",
+                "– Dark Mode: 100% OLED Pure Black background (#000000), surface #0A0A0A, cards #121212, borders #242424 and ALRI Red highlight (#E50914).",
+                "– Light Mode: Light surface #F8FAFC, cards #F1F5F9, borders #E2E8F0 and high-contrast typography #0F172A.",
+                "– Instant toggle button in the header with procedural sun/moon icons.",
+                "Official Logo Embedded at Compile Time:",
+                "– The ALRI logo image (logo.png) is converted into a C binary array (logo_data.h) and compiled directly into the executable. Loading happens via stb_image into an in-memory OpenGL RGBA texture, making the executable 100% self-contained (independent of external files in the folder).",
+                "Procedural Vector Icons (Zero Corrupted ? Glyphs):",
+                "– Removal of the dependency on emojis from external UTF-8 fonts that caused question marks on Linux. The icons (Play, Stop, Sun, Moon, Check, Status) are drawn directly by the ImDrawList vector engine.",
+                "Fluid Loading & Status Animations:",
+                "– Rotating Circular Spinner: Smooth arc spinning at 60 FPS during asynchronous operations.",
+                "– Pulsing Status Dot: Dynamic sine-wave ring on the active tunnel indicator.",
+                "– Indeterminate Progress Bar: Shimmer effect with continuous transition.",
+                "– Retro Terminal with Blinking Cursor: Log display in a monospace box with the alri@ardcb:~$ prompt and a cursor blinking every 500 ms.",
+                "Rendering and Backends:",
+                "– On Linux: GLFW 3 + OpenGL 3 with idle event suspension (glfwWaitEventsTimeout), keeping CPU/GPU usage at 0% while at rest.",
+                "– On Windows: pure Win32 (imgui_impl_win32) + OpenGL 3, producing a 100% static binary that requires no additional DLL.",
+                "Asynchrony & Responsiveness: Tunnel initialization, negotiation and network tests run on dedicated threads (std::async), keeping the UI fluid and free of freezes (\"Not Responding\").",
+                "Native File Selector: Integration with the operating system dialog boxes (GetOpenFileNameW on Windows and zenity / kdialog on Linux)."
               ]
             },
             {
               "type": "heading",
               "level": 3,
-              "text": "3.6 Arquitetura de Binário Único Autocontido (Embedded Binary Auto-Extraction)"
+              "text": "3.6 Self-Contained Single Binary Architecture (Embedded Binary Auto-Extraction)"
             },
             {
               "type": "paragraph",
-              "text": "Em versões legadas e ferramentas convencionais de split-tunneling, a distribuição exigia múltiplos arquivos soltos em pastas relativas (como bin/wiresock-client.exe, bin/proton-confgen.exe, scripts .bat e arquivos de apoio). Caso o usuário final baixasse apenas o executável avulso em sua pasta Downloads ou o movesse para a Área de Trabalho, o programa falhava instantaneamente por caminhos relativos quebrados."
+              "text": "In legacy versions and conventional split-tunneling tools, distribution required multiple loose files in relative folders (such as bin/wiresock-client.exe, bin/proton-confgen.exe, .bat scripts and support files). If the end user downloaded only the standalone executable into their Downloads folder or moved it to the Desktop, the program failed instantly because of broken relative paths."
             },
             {
               "type": "paragraph",
-              "text": "O ARDiscordBypass v3.5.0 implementa o padrão Single Standalone Executable:"
+              "text": "ARDiscordBypass v3.5.0 implements the Single Standalone Executable pattern:"
             },
             {
               "type": "list",
               "ordered": true,
               "items": [
-                "Linkagem de Objeto Binário Bruto (objcopy): Durante a fase de compilação, o utilitário completo de geração de chaves e autenticação Proton é convertido diretamente em um arquivo objeto compilável:",
-                "– No Windows (PE-COFF x64):",
-                "– Exporta os ponteiros globais:",
-                "– No Linux (ELF x86_64):",
-                "– Exporta os ponteiros globais:",
-                "Auto-Extração Atômica em Tempo de Execução (ensureProtonConfgenAvailable): Na primeira chamada da camada de serviço (loginProton ou verificação de chaves):",
-                "– O aplicativo localiza a pasta padrão de dados de aplicativos do sistema:",
+                "Raw Binary Object Linking (objcopy): During the compilation phase, the complete key-generation and Proton authentication utility is converted directly into a compilable object file:",
+                "– On Windows (PE-COFF x64):",
+                "– Exports the global pointers:",
+                "– On Linux (ELF x86_64):",
+                "– Exports the global pointers:",
+                "Atomic Runtime Auto-Extraction (ensureProtonConfgenAvailable): On the first call of the service layer (loginProton or key verification):",
+                "– The application locates the system's default application data folder:",
                 "– Windows: %LOCALAPPDATA%\\ARDiscordBypass\\proton-confgen.exe",
                 "– Linux: ~/.local/share/ARDiscordBypass/proton-confgen",
-                "– Se o utilitário já existir e seu tamanho for íntegro (> 1 MB), a extração é ignorada, prosseguindo com execução imediata.",
-                "– Caso não exista, o diretório é criado automaticamente (CreateDirectoryW / mkdir -p), o payload bruto embutido em memória de leitura (.rodata) é gravado em disco de forma atômica e as permissões de execução adequadas (chmod 0755 no Linux) são atribuídas.",
-                "Independência Operacional: O usuário pode colocar o ARDiscordBypass.exe ou ARDiscordBypass_gui.exe em qualquer diretório arbitrário, pen-drive ou pasta compartilhada sem necessidade de instalar pastas acessórias ou configuradores externos."
+                "– If the utility already exists and its size is intact (> 1 MB), extraction is skipped and execution proceeds immediately.",
+                "– If it does not exist, the directory is created automatically (CreateDirectoryW / mkdir -p), the raw payload embedded in read-only memory (.rodata) is written to disk atomically and the proper execution permissions are assigned (chmod 0755 on Linux).",
+                "Operational Independence: The user can place ARDiscordBypass.exe or ARDiscordBypass_gui.exe in any arbitrary directory, pen drive or shared folder without needing to install auxiliary folders or external configurators."
               ]
             },
             {
               "type": "heading",
               "level": 3,
-              "text": "3.7 Handshake SRP, Normalização de Credenciais & Mapeamento de Erros"
+              "text": "3.7 SRP Handshake, Credential Normalization & Error Mapping"
             },
             {
               "type": "paragraph",
-              "text": "A comunicação com os servidores de identidade da ProtonVPN segue o protocolo criptográfico oficial SRP (Secure Remote Password - RFC 5054), impedindo o tráfego da senha em texto claro. O módulo de autenticação foi aperfeiçoado para garantir resiliência contra exceções comuns de uso:"
+              "text": "Communication with the ProtonVPN identity servers follows the official SRP (Secure Remote Password - RFC 5054) cryptographic protocol, preventing the password from traveling in plain text. The authentication module was refined to guarantee resilience against common usage exceptions:"
             },
             {
               "type": "list",
               "ordered": true,
               "items": [
-                "Normalização Case-Insensitive de Nomes de Usuário: Usuários frequentemente preenchem identificadores com diferentes grafias ou caixas (@Proton.me, @PM.ME, @protonmail.com). A camada de validação sanitiza e normaliza o identificador:",
-                "Emails de outros provedores (ex: @gmail.com, @outlook.com) vinculados à conta Proton gratuita são preservados integralmente.",
-                "Tratamento Humanizado de Códigos de Erro da API: Respostas JSON de erro da API Proton são interceptadas e mapeadas em mensagens intuitivas:",
-                "– Código 8002: \"Senha incorreta. Verifique suas credenciais Proton.\"",
-                "– Código 9001: \"Usuário não encontrado. Verifique seu login ou crie uma conta Proton gratuita.\"",
-                "– Código 2001: \"Verificação humana necessária (reCAPTCHA) ou conta temporariamente limitada. Acesse account.protonvpn.com pelo navegador.\"",
-                "– Timeout / DNS: \"Falha de comunicação ou timeout da API Proton. Verifique sua conexão com a internet.\"",
-                "Resolução de Perfil Multi-Path & Persistência Anual:",
-                "– O arquivo de configuração gerado ardc_vpn.conf é sincronizado automaticamente entre a pasta de trabalho atual e o diretório de execução.",
-                "– O token da sessão SRP é gravado em ~/.protonvpn-session.json (%USERPROFILE%\\.protonvpn-session.json), com permissões restritas e validade de até 1 ano (ex: 2027), eliminando a necessidade de re-digitar credenciais em cada inicialização."
+                "Case-Insensitive Normalization of Usernames: Users often fill in identifiers with different spellings or cases (@Proton.me, @PM.ME, @protonmail.com). The validation layer sanitizes and normalizes the identifier:",
+                "Emails from other providers (e.g. @gmail.com, @outlook.com) linked to the free Proton account are preserved in full.",
+                "Humanized Handling of API Error Codes: JSON error responses from the Proton API are intercepted and mapped to intuitive messages:",
+                "– Code 8002: \"Incorrect password. Check your Proton credentials.\"",
+                "– Code 9001: \"User not found. Check your login or create a free Proton account.\"",
+                "– Code 2001: \"Human verification required (reCAPTCHA) or account temporarily limited. Access account.protonvpn.com through your browser.\"",
+                "– Timeout / DNS: \"Proton API communication failure or timeout. Check your internet connection.\"",
+                "Multi-Path Profile Resolution & Yearly Persistence:",
+                "– The generated configuration file ardc_vpn.conf is automatically synchronized between the current working folder and the execution directory.",
+                "– The SRP session token is written to ~/.protonvpn-session.json (%USERPROFILE%\\.protonvpn-session.json), with restricted permissions and validity of up to 1 year (e.g. 2027), eliminating the need to retype credentials on every startup."
               ]
             },
             {
@@ -291,32 +291,32 @@
           ]
         },
         {
-          "id": "4-modulo-mobile",
+          "id": "4-mobile-module",
           "order": 6,
-          "title": "4. Módulo Mobile",
+          "title": "4. Mobile Module",
           "blocks": [
             {
               "type": "heading",
               "level": 3,
-              "text": "4.1 Android — VpnService com GoBackend WireGuard"
+              "text": "4.1 Android — VpnService with WireGuard GoBackend"
             },
             {
               "type": "paragraph",
-              "text": "O aplicativo Android utiliza a biblioteca oficial do WireGuard integrada em Go (com.wireguard.android:tunnel:1.0.20230427), rodando sob a API VpnService do Android:"
+              "text": "The Android application uses the official WireGuard library integrated in Go (com.wireguard.android:tunnel:1.0.20230427), running under Android's VpnService API:"
             },
             {
               "type": "code",
               "language": "kotlin",
-              "code": "val intent = VpnService.prepare(context)\nif (intent == null) {\n    // Permissão já concedida pelo usuário\n    startVpnServiceInternal()\n}"
+              "code": "val intent = VpnService.prepare(context)\nif (intent == null) {\n    // Permission already granted by the user\n    startVpnServiceInternal()\n}"
             },
             {
               "type": "heading",
               "level": 3,
-              "text": "4.2 Split-Tunneling por Identificador de Pacote"
+              "text": "4.2 Split-Tunneling by Package Identifier"
             },
             {
               "type": "paragraph",
-              "text": "Para não consumir os dados móveis do usuário nem afetar bancos, WhatsApp ou streaming:"
+              "text": "To avoid consuming the user's mobile data and to avoid affecting banks, WhatsApp or streaming:"
             },
             {
               "type": "code",
@@ -325,80 +325,80 @@
             },
             {
               "type": "paragraph",
-              "text": "Apenas o tráfego originado por esses UIDs é capturado pela interface tun0."
+              "text": "Only traffic originating from these UIDs is captured by the tun0 interface."
             },
             {
               "type": "heading",
               "level": 3,
-              "text": "4.3 Quick Settings Tile & Atualizador Assíncrono"
+              "text": "4.3 Quick Settings Tile & Asynchronous Updater"
             },
             {
               "type": "list",
               "ordered": false,
               "items": [
-                "Quick Settings Tile: Usuários com Android 7.0+ podem adicionar o botão rápido do ARDiscordBypass na central de notificações, ligando ou desligando o túnel com um toque sem abrir a interface.",
-                "UpdateChecker: Validação assíncrona contra a API REST do GitHub Releases (https://api.github.com/repos/alrigroup/ARDiscordBypass/releases/latest), notificando o usuário sem travar a thread de interface."
+                "Quick Settings Tile: Users on Android 7.0+ can add the ARDiscordBypass quick button to the notification center, turning the tunnel on or off with a single tap without opening the interface.",
+                "UpdateChecker: Asynchronous validation against the GitHub Releases REST API (https://api.github.com/repos/alrigroup/ARDiscordBypass/releases/latest), notifying the user without blocking the UI thread."
               ]
             },
             {
               "type": "heading",
               "level": 3,
-              "text": "4.4 Autenticação Proton In-App via Biblioteca Nativa (libprotonconfgen.so) — 100% Open-Source"
+              "text": "4.4 In-App Proton Authentication via Native Library (libprotonconfgen.so) — 100% Open-Source"
             },
             {
               "type": "paragraph",
-              "text": "O aplicativo Android incorpora o motor nativo libprotonconfgen.so empacotado em Mobile/Android/app/src/main/jniLibs/arm64-v8a/."
+              "text": "The Android application embeds the native engine libprotonconfgen.so packaged in Mobile/Android/app/src/main/jniLibs/arm64-v8a/."
             },
             {
               "type": "heading",
               "level": 4,
-              "text": "🔍 Transparência do Código-Fonte e Origem"
+              "text": "🔍 Source Code Transparency and Origin"
             },
             {
               "type": "list",
               "ordered": false,
               "items": [
-                "Código 100% Aberto e Local: Este arquivo NÃO é uma biblioteca binária proprietária de terceiros nem código fechado. Seu código-fonte reside integralmente na pasta tools/proton-confgen/ deste mesmo repositório e é licenciado como software livre.",
-                "Ponto de Entrada: Implementado em Go 1.22+ em tools/proton-confgen/cmd/protonvpn-wg/main.go.",
-                "Módulos de Criptografia & API:",
-                "– internal/auth/: Implementação do protocolo SRP (Secure Remote Password, RFC 5054) com geração local de segredos efêmeros e cálculo de hashes SHA-512.",
-                "– internal/api/: Transporte HTTPS com biblioteca uTLS para evitar bloqueios de WAF/Cloudflare nos gateways da Proton.",
-                "– internal/vpn/: Descoberta assíncrona da lista de nós da Proton com seleção de servidores gratuitos de baixa carga.",
-                "– internal/wireguard/: Geração de pares de chaves assimétricas Curve25519 (ECDH) e estruturação do arquivo de perfil ardc_vpn.conf."
+                "100% Open and Local Code: This file is NOT a proprietary third-party binary library nor closed-source code. Its source code resides entirely in the tools/proton-confgen/ folder of this same repository and is licensed as free software.",
+                "Entry Point: Implemented in Go 1.22+ in tools/proton-confgen/cmd/protonvpn-wg/main.go.",
+                "Cryptography & API Modules:",
+                "– internal/auth/: Implementation of the SRP protocol (Secure Remote Password, RFC 5054) with local generation of ephemeral secrets and SHA-512 hash computation.",
+                "– internal/api/: HTTPS transport with the uTLS library to avoid WAF/Cloudflare blocks on Proton gateways.",
+                "– internal/vpn/: Asynchronous discovery of the Proton node list with selection of low-load free servers.",
+                "– internal/wireguard/: Generation of Curve25519 asymmetric key pairs (ECDH) and structuring of the ardc_vpn.conf profile file."
               ]
             },
             {
               "type": "heading",
               "level": 4,
-              "text": "🛡️ Por que o arquivo é nomeado .so e colocado em jniLibs? (Restrições de W^X no Android)"
+              "text": "🛡️ Why is the file named .so and placed in jniLibs? (W^X Restrictions on Android)"
             },
             {
               "type": "paragraph",
-              "text": "No Android 10 (API 29) em diante, a Google introduziu no kernel Linux políticas estritas de segurança denominadas W^X (Write XOR Execute) somadas a restrições de SELinux:"
+              "text": "From Android 10 (API 29) onward, Google introduced strict security policies in the Linux kernel called W^X (Write XOR Execute) combined with SELinux restrictions:"
             },
             {
               "type": "list",
               "ordered": true,
               "items": [
-                "Bloqueio de Executáveis em Armazenamento Privado: Se um binário executável comum for copiado ou extraído para /data/data/<package>/ ou /data/user/0/<package>/files/, qualquer tentativa de invocação via ProcessBuilder ou Runtime.getRuntime().exec() falha imediatamente com o erro do sistema:",
-                "Mesmo que o aplicativo execute chamadas nativas de chmod 755, o SELinux bloqueia chamadas de sistema execve() e mmap(PROT_EXEC) em partições montadas com a flag noexec.",
-                "A Solução Canônica Aprovada pelo Android: A única forma legítima em sistemas Android modernos (sem necessidade de privilégios de Root) de executar código de apoio compilado a partir de código nativo (C/C++/Go/Rust) é empacotá-lo no diretório jniLibs/<abi>/ com a nomenclatura padrão de bibliotecas compartilhadas:",
-                "Mecanismo de Instalação do Sistema Operacional: Com a diretiva useLegacyPackaging = true no build.gradle.kts (equivalente ao android:extractNativeLibs=\"true\" no Manifest), o próprio instalador de pacotes do sistema Android (PackageManagerService) extrai o arquivo durante a instalação para a pasta do sistema:",
-                "Essa pasta é montada pelo kernel Android com atributos de execução legítimos (PROT_EXEC / +x), permitindo que o ProtonAuthManager.kt execute o binário gerador diretamente em tempo de execução via ProcessBuilder."
+                "Blocking of Executables in Private Storage: If an ordinary executable binary is copied or extracted to /data/data/<package>/ or /data/user/0/<package>/files/, any attempt to invoke it via ProcessBuilder or Runtime.getRuntime().exec() fails immediately with the system error:",
+                "Even if the application performs native chmod 755 calls, SELinux blocks execve() and mmap(PROT_EXEC) system calls on partitions mounted with the noexec flag.",
+                "The Canonical Solution Approved by Android: The only legitimate way on modern Android systems (without requiring Root privileges) to execute compiled support code from native code (C/C++/Go/Rust) is to package it in the jniLibs/<abi>/ directory with the standard shared library naming convention:",
+                "Operating System Installation Mechanism: With the useLegacyPackaging = true directive in build.gradle.kts (equivalent to android:extractNativeLibs=\"true\" in the Manifest), the Android system package installer itself (PackageManagerService) extracts the file during installation into the system folder:",
+                "This folder is mounted by the Android kernel with legitimate execution attributes (PROT_EXEC / +x), allowing ProtonAuthManager.kt to run the generator binary directly at runtime via ProcessBuilder."
               ]
             },
             {
               "type": "heading",
               "level": 4,
-              "text": "🌐 Fallback de DNS Customizado para Go Puro no Android"
+              "text": "🌐 Custom DNS Fallback for Pure Go on Android"
             },
             {
               "type": "paragraph",
-              "text": "No ecossistema Android, compilar em Go puro sem CGO (CGO_ENABLED=0) gerava falha de resolução DNS (lookup api.protonvpn.ch: no such host ou failed to get auth info), pois o Go puro tenta ler o arquivo /etc/resolv.conf, que não existe no sistema de arquivos do Android (onde o DNS é gerenciado pelo daemon netd)."
+              "text": "In the Android ecosystem, compiling in pure Go without CGO (CGO_ENABLED=0) caused a DNS resolution failure (lookup api.protonvpn.ch: no such host or failed to get auth info), because pure Go tries to read the /etc/resolv.conf file, which does not exist in the Android file system (where DNS is managed by the netd daemon)."
             },
             {
               "type": "paragraph",
-              "text": "Para contornar isso de forma 100% confiável, o código-fonte em tools/proton-confgen/cmd/protonvpn-wg/main.go injeta diretamente na inicialização do runtime um resolver customizado com fallback em servidores DNS públicos via UDP:"
+              "text": "To work around this in a 100% reliable way, the source code in tools/proton-confgen/cmd/protonvpn-wg/main.go injects directly into runtime initialization a custom resolver with fallback to public DNS servers over UDP:"
             },
             {
               "type": "code",
@@ -408,11 +408,11 @@
             {
               "type": "heading",
               "level": 3,
-              "text": "4.5 Futuro: iOS Engine (NetworkExtension)"
+              "text": "4.5 Future: iOS Engine (NetworkExtension)"
             },
             {
               "type": "paragraph",
-              "text": "A estrutura de pastas Mobile/ foi projetada para receber o projeto Swift/Xcode utilizando NETunnelProvider com motor WireGuardKit para iOS."
+              "text": "The Mobile/ folder structure was designed to host the Swift/Xcode project using NETunnelProvider with the WireGuardKit engine for iOS."
             },
             {
               "type": "divider"
@@ -420,54 +420,54 @@
           ]
         },
         {
-          "id": "5-infraestrutura-do-tunel-criptografia",
+          "id": "5-tunnel-infrastructure-cryptography",
           "order": 7,
-          "title": "5. Infraestrutura do Túnel & Criptografia",
+          "title": "5. Tunnel Infrastructure & Cryptography",
           "blocks": [
             {
               "type": "table",
               "headers": [
-                "Parâmetro",
-                "Valor / Especificação"
+                "Parameter",
+                "Value / Specification"
               ],
               "rows": [
                 [
-                  "Protocolo",
+                  "Protocol",
                   "WireGuard (UDP)"
                 ],
                 [
-                  "Criptografia Simétrica",
-                  "ChaCha20 com autenticação Poly1305 (RFC 7539)"
+                  "Symmetric Encryption",
+                  "ChaCha20 with Poly1305 authentication (RFC 7539)"
                 ],
                 [
-                  "Troca de Chaves",
-                  "Curve25519 (ECDH) com pares de chaves exclusivos"
+                  "Key Exchange",
+                  "Curve25519 (ECDH) with exclusive key pairs"
                 ],
                 [
-                  "Função de Hash",
+                  "Hash Function",
                   "BLAKE2s"
                 ],
                 [
-                  "Endpoint do Gateway",
-                  "Dinâmico (ProtonVPN US/NL/JP) ou definido em ardc_vpn.conf"
+                  "Gateway Endpoint",
+                  "Dynamic (ProtonVPN US/NL/JP) or defined in ardc_vpn.conf"
                 ],
                 [
                   "MTU",
-                  "1280 (Garante passagem sem fragmentação) com TCP MSS Clamping"
+                  "1280 (Guarantees passage without fragmentation) with TCP MSS Clamping"
                 ],
                 [
                   "Keepalive",
-                  "25 segundos"
+                  "25 seconds"
                 ],
                 [
-                  "Autenticação de Sessão",
-                  "Tokens locais em ~/.protonvpn-session.json (permissão 0600)"
+                  "Session Authentication",
+                  "Local tokens in ~/.protonvpn-session.json (permission 0600)"
                 ]
               ]
             },
             {
               "type": "paragraph",
-              "text": "O sistema não utiliza chaves globais ou credenciais embutidas no código para mitigar riscos de colisão de pacotes, saturação de tráfego e bloqueios de infraestrutura. Cada usuário gera seu próprio túnel internacional gratuito através da API ProtonVPN ou utiliza sua configuração WireGuard pessoal."
+              "text": "The system does not use global keys or credentials embedded in the code, mitigating the risks of packet collisions, traffic saturation and infrastructure blocks. Each user generates their own free international tunnel through the ProtonVPN API or uses their personal WireGuard configuration."
             },
             {
               "type": "divider"
@@ -475,44 +475,44 @@
           ]
         },
         {
-          "id": "6-instrucoes-de-compilacao-build",
+          "id": "6-compilation-build-instructions",
           "order": 8,
-          "title": "6. Instruções de Compilação & Build",
+          "title": "6. Compilation & Build Instructions",
           "blocks": [
             {
               "type": "heading",
               "level": 3,
-              "text": "6.1 Build Linux nativo com CMake & Objcopy"
+              "text": "6.1 Native Linux Build with CMake & Objcopy"
             },
             {
               "type": "paragraph",
-              "text": "Requisitos: GCC 11+ ou Clang 13+ com suporte a C++20, CMake 3.16+, binutils (objcopy), e opcionalmente libglfw3 (libglfw3-dev no Ubuntu/Debian, glfw no Arch) e OpenGL caso compile a interface gráfica."
+              "text": "Requirements: GCC 11+ or Clang 13+ with C++20 support, CMake 3.16+, binutils (objcopy), and optionally libglfw3 (libglfw3-dev on Ubuntu/Debian, glfw on Arch) and OpenGL if you compile the graphical interface."
             },
             {
               "type": "paragraph",
-              "text": "O script build.sh e o CMakeLists.txt cuidam automaticamente de converter o binário bin/proton-confgen em objeto ELF embutido (proton_confgen_embed.o) e linká-lo diretamente aos executáveis finais:"
+              "text": "The build.sh script and CMakeLists.txt automatically handle converting the bin/proton-confgen binary into an embedded ELF object (proton_confgen_embed.o) and linking it directly into the final executables:"
             },
             {
               "type": "paragraph",
-              "text": "Modo Padrão (Apenas CLI ultra-leve):"
+              "text": "Default Mode (Ultra-light CLI only):"
             },
             {
               "type": "code",
               "language": "bash",
-              "code": "cd PC\nchmod +x build.sh\n./build.sh\n# Gera: ../ARDiscordBypass_linux (~13 MB com motor Proton 100% embutido)"
+              "code": "cd PC\nchmod +x build.sh\n./build.sh\n# Produces: ../ARDiscordBypass_linux (~13 MB with 100% embedded Proton engine)"
             },
             {
               "type": "paragraph",
-              "text": "Modo Completo (CLI + GUI juntas):"
+              "text": "Full Mode (CLI + GUI together):"
             },
             {
               "type": "code",
               "language": "bash",
-              "code": "cd PC\n./build.sh --gui\n# Gera:\n#   ../ARDiscordBypass_linux      (~13 MB - Single Executable CLI)\n#   ../ARDiscordBypass_gui_linux  (~14 MB - Single Executable GUI Dear ImGui)"
+              "code": "cd PC\n./build.sh --gui\n# Produces:\n#   ../ARDiscordBypass_linux      (~13 MB - Single Executable CLI)\n#   ../ARDiscordBypass_gui_linux  (~14 MB - Single Executable GUI Dear ImGui)"
             },
             {
               "type": "paragraph",
-              "text": "Ou manualmente pelo CMake:"
+              "text": "Or manually through CMake:"
             },
             {
               "type": "code",
@@ -522,15 +522,15 @@
             {
               "type": "heading",
               "level": 3,
-              "text": "6.2 Cross-compile MinGW para Windows com Objeto Embutido"
+              "text": "6.2 MinGW Cross-compile for Windows with Embedded Object"
             },
             {
               "type": "paragraph",
-              "text": "No Linux (com mingw-w64 instalado) ou no Windows nativo (via build.bat):"
+              "text": "On Linux (with mingw-w64 installed) or on native Windows (via build.bat):"
             },
             {
               "type": "paragraph",
-              "text": "Passo 1: Converter o utilitário Go em Objeto PE-COFF x64:"
+              "text": "Step 1: Convert the Go utility into an x64 PE-COFF Object:"
             },
             {
               "type": "code",
@@ -539,7 +539,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Passo 2: Compilar a CLI (ARDiscordBypass.exe):"
+              "text": "Step 2: Compile the CLI (ARDiscordBypass.exe):"
             },
             {
               "type": "code",
@@ -548,7 +548,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Passo 3: Compilar a GUI (ARDiscordBypass_gui.exe):"
+              "text": "Step 3: Compile the GUI (ARDiscordBypass_gui.exe):"
             },
             {
               "type": "code",
@@ -557,25 +557,25 @@
             },
             {
               "type": "paragraph",
-              "text": "(No Windows, você pode simplesmente abrir o Prompt de Comando na pasta PC e executar build.bat ou build.bat --gui para compilar tudo automaticamente)."
+              "text": "(On Windows, you can simply open the Command Prompt in the PC folder and run build.bat or build.bat --gui to compile everything automatically)."
             },
             {
               "type": "heading",
               "level": 3,
-              "text": "6.3 Build do APK Android"
+              "text": "6.3 Android APK Build"
             },
             {
               "type": "paragraph",
-              "text": "Requisitos: JDK 17 e Android SDK com Platform-Tools."
+              "text": "Requirements: JDK 17 and the Android SDK with Platform-Tools."
             },
             {
               "type": "code",
               "language": "bash",
-              "code": "cd Mobile/Android\n./gradlew assembleDebug\n# O APK será gerado em app/build/outputs/apk/debug/app-debug.apk"
+              "code": "cd Mobile/Android\n./gradlew assembleDebug\n# The APK will be generated at app/build/outputs/apk/debug/app-debug.apk"
             },
             {
               "type": "paragraph",
-              "text": "Para instalar diretamente via ADB:"
+              "text": "To install directly via ADB:"
             },
             {
               "type": "code",
@@ -585,20 +585,20 @@
             {
               "type": "heading",
               "level": 3,
-              "text": "6.4 Compilação do Motor Go para Android (libprotonconfgen.so)"
+              "text": "6.4 Go Engine Compilation for Android (libprotonconfgen.so)"
             },
             {
               "type": "paragraph",
-              "text": "Requisitos: Go 1.22+ instalado no sistema operacional."
+              "text": "Requirements: Go 1.22+ installed on the operating system."
             },
             {
               "type": "paragraph",
-              "text": "Para auditar ou recompilar o binário nativo do gerador Proton utilizado pelo APK Android a partir do código-fonte:"
+              "text": "To audit or recompile the native Proton generator binary used by the Android APK from the source code:"
             },
             {
               "type": "code",
               "language": "bash",
-              "code": "# 1. Acessar a pasta com o código Go aberto\ncd tools/proton-confgen\n\n# 2. Compilar especificando o target Android ARM64 em modo estático sem CGO\nCGO_ENABLED=0 GOOS=android GOARCH=arm64 go build -ldflags \"-s -w\" -o libprotonconfgen.so cmd/protonvpn-wg/main.go\n\n# 3. Mover o binário gerado para a pasta jniLibs do projeto Android\ncp libprotonconfgen.so ../../Mobile/Android/app/src/main/jniLibs/arm64-v8a/libprotonconfgen.so\n\n# 4. (Opcional) Auditar o formato do binário ELF compilado\nfile libprotonconfgen.so\n# Retorno esperado: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), statically linked\n\nreadelf -h libprotonconfgen.so\n# Retorno esperado: Machine: AArch64, OS/ABI: UNIX - System V"
+              "code": "# 1. Enter the folder with the open Go code\ncd tools/proton-confgen\n\n# 2. Compile targeting Android ARM64 in static mode without CGO\nCGO_ENABLED=0 GOOS=android GOARCH=arm64 go build -ldflags \"-s -w\" -o libprotonconfgen.so cmd/protonvpn-wg/main.go\n\n# 3. Move the generated binary to the Android project's jniLibs folder\ncp libprotonconfgen.so ../../Mobile/Android/app/src/main/jniLibs/arm64-v8a/libprotonconfgen.so\n\n# 4. (Optional) Audit the format of the compiled ELF binary\nfile libprotonconfgen.so\n# Expected output: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), statically linked\n\nreadelf -h libprotonconfgen.so\n# Expected output: Machine: AArch64, OS/ABI: UNIX - System V"
             },
             {
               "type": "divider"
@@ -606,63 +606,63 @@
           ]
         },
         {
-          "id": "7-seguranca-antiban-e-relatorios-virustotal",
+          "id": "7-security-antiban-and-virustotal-reports",
           "order": 9,
-          "title": "7. Segurança, Antiban e Relatórios VirusTotal",
+          "title": "7. Security, Antiban and VirusTotal Reports",
           "blocks": [
             {
               "type": "list",
               "ordered": true,
               "items": [
-                "Zero Modificação de Binários: Não há injeção de DLLs, ganchos em memória (API hooking) ou modificações no app.asar ou no APK do Discord.",
-                "Conformidade com os Termos do Discord: O Discord permite conexões através de redes corporativas, VPNs e túneis proxy. O método utilizado replica um ambiente de rede normal.",
-                "Privacidade de Dados: O túnel não realiza inspeção de pacotes (Deep Packet Inspection) e não descriptografa payloads TLS/HTTPS (WebRTC DTLS/SRTP são mantidos ponta a ponta).",
-                "Relatório Oficial VirusTotal & Integridade Criptográfica (v3.5.0):"
+                "Zero Binary Modification: There is no DLL injection, in-memory hooking (API hooking) or modification of Discord's app.asar or APK.",
+                "Compliance with Discord Terms: Discord allows connections through corporate networks, VPNs and proxy tunnels. The method used replicates a normal network environment.",
+                "Data Privacy: The tunnel performs no packet inspection (Deep Packet Inspection) and does not decrypt TLS/HTTPS payloads (WebRTC DTLS/SRTP are kept end to end).",
+                "Official VirusTotal Report & Cryptographic Integrity (v3.5.0):"
               ]
             },
             {
               "type": "table",
               "headers": [
-                "Plataforma",
-                "Edição",
-                "Binário",
-                "Status VirusTotal",
-                "Hash SHA-256 Oficial"
+                "Platform",
+                "Edition",
+                "Binary",
+                "VirusTotal Status",
+                "Official SHA-256 Hash"
               ],
               "rows": [
                 [
                   "Android",
                   "Mobile",
                   "ARDiscordBypass.apk",
-                  "0/75 Detections (100% Limpo)",
+                  "0/75 Detections (100% Clean)",
                   "3b4891d8e91de6689b1523c59e2aa8f291e8b40363c69efdb89a70668682db2c"
                 ],
                 [
                   "Linux (x86_64)",
                   "CLI",
                   "ARDiscordBypass_linux",
-                  "0/75 Detections (100% Limpo)",
+                  "0/75 Detections (100% Clean)",
                   "c1675e9cbadda07ba2e7535981bd80e942bfd0c46796fcd35d980dd2860761f1"
                 ],
                 [
                   "Linux (x86_64)",
                   "GUI",
                   "ARDiscordBypass_gui_linux",
-                  "0/75 Detections (100% Limpo)",
+                  "0/75 Detections (100% Clean)",
                   "6e6cb8b1e5815ef4faefd02a5b75502fa85ca81e0b81d3c480e2949bf3bfea8e"
                 ],
                 [
                   "Windows (x64)",
                   "CLI",
                   "ARDiscordBypass.exe",
-                  "4/75 Detections (Falso Positivo)",
+                  "4/75 Detections (False Positive)",
                   "df9983198147fb850b473ecd58f84fac72059eb9e75c54e31801c25ed1c7cecd"
                 ],
                 [
                   "Windows (x64)",
                   "GUI",
                   "ARDiscordBypass_gui.exe",
-                  "3/75 Detections (Falso Positivo)",
+                  "3/75 Detections (False Positive)",
                   "0907e8d7e9ea1927fc6e5cfd35b59169d2cafe23f3a60832430031690e4468fa"
                 ]
               ]
@@ -671,11 +671,11 @@
               "type": "list",
               "ordered": true,
               "items": [
-                "Análise Técnica dos Falsos Positivos no Windows:",
-                "– Binário Autocontido (Payload PE embutido via objcopy): O executável embute o arquivo PE completo do utilitário proton-confgen.exe e o extrai dinamicamente para %LOCALAPPDATA%. Antivírus heurísticos de segunda linha frequentemente sinalizam executáveis que gravam e iniciam outros arquivos .exe em pastas do usuário.",
-                "– Linkagem Estática Completa (-static): Para garantir que o programa rode sem exigir a instalação de runtimes externos ou pacotes de redistribuição da Microsoft, as bibliotecas da libc/libstdc++ são embutidas diretamente no binário.",
-                "– Manipulação de Processos e Driver de Rede: A invocação do WireSock (ws_driver.sys) e a inicialização desanexada do Discord (CreateProcessW com DETACHED_PROCESS) geram flags em scanners comportamentais estáticos.",
-                "– Conclusão: Todos os motores industriais de referência (Microsoft Defender, Kaspersky, Bitdefender, ESET, Sophos) classificam os binários como 100% limpos e seguros."
+                "Technical Analysis of the Windows False Positives:",
+                "– Self-Contained Binary (PE payload embedded via objcopy): The executable embeds the complete PE file of the proton-confgen.exe utility and extracts it dynamically to %LOCALAPPDATA%. Second-tier heuristic antivirus engines frequently flag executables that write and start other .exe files in user folders.",
+                "– Full Static Linking (-static): To ensure the program runs without requiring the installation of external runtimes or Microsoft redistribution packages, the libc/libstdc++ libraries are embedded directly in the binary.",
+                "– Process Manipulation and Network Driver: The invocation of WireSock (ws_driver.sys) and the detached startup of Discord (CreateProcessW with DETACHED_PROCESS) raise flags in static behavioral scanners.",
+                "– Conclusion: Every leading industrial engine (Microsoft Defender, Kaspersky, Bitdefender, ESET, Sophos) classifies the binaries as 100% clean and safe."
               ]
             },
             {
@@ -684,25 +684,25 @@
           ]
         },
         {
-          "id": "8-licenca-termos-de-uso",
+          "id": "8-license-terms-of-use",
           "order": 10,
-          "title": "8. Licença & Termos de Uso",
+          "title": "8. License & Terms of Use",
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Este projeto é protegido sob os termos da ARGLFU (ALRI GROUP LICENSE FREE USE) Version 2 – 2026."
+              "text": "This project is protected under the terms of the ARGLFU (ALRI GROUP LICENSE FREE USE) Version 2 – 2026."
             },
             {
               "type": "list",
               "ordered": false,
               "items": [
-                "Permitido o uso pessoal, gratuito e redistribuição na forma original.",
-                "Proibida a engenharia reversa para fins comerciais ou monetização deste software."
+                "Personal, free use and redistribution in the original form are permitted.",
+                "Reverse engineering for commercial purposes or monetization of this software is forbidden."
               ]
             },
             {
               "type": "paragraph",
-              "text": "ALRI GROUP — Inovação, Segurança e Performance."
+              "text": "ALRI GROUP — Innovation, Security and Performance."
             }
           ]
         }
@@ -710,8 +710,8 @@
     }
   ],
   "source": {
-    "docs_ref": "0f0be7ac90223709759e00c499958d4e414d52d0",
-    "docs_updated_at": "2026-12-10T22:44:58.000Z",
+    "docs_ref": "32d13bf9c10837d2f308c351c2e6732e4a0f08bc",
+    "docs_updated_at": "2026-12-11T01:42:18.000Z",
     "ownership": {
       "path": "alri-responsibility.arord",
       "sha256": "32d95f4a454c3847bf64c63be4ab70c6a05f8952f4cac8431e26243f7f5f6c1b"
